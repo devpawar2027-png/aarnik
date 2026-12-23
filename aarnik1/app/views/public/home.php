@@ -1,10 +1,18 @@
 <?php
 use App\Core\Csrf;
+use App\Core\Database;
 use App\Services\PublicData;
 
 $s = PublicData::settings();
 
-$slides = PublicData::heroSlides();
+$slides = [];
+if (Database::isAvailable()) {
+    try {
+        $slides = Database::fetchAll('SELECT * FROM hero_slides WHERE status = "active" ORDER BY sort_order, id');
+    } catch (\Throwable) {
+        $slides = [];
+    }
+}
 if (empty($slides)) {
     $heroSec = $sections['hero'] ?? [];
     $slides = [[
@@ -25,10 +33,22 @@ $about = $sections['about'] ?? [
     'content' => 'We design and develop powerful web and mobile applications tailored to your business goals. From responsive websites to feature-rich mobile apps, our team delivers scalable, user-friendly, and high-performance digital solutions.',
 ];
 
-// Live MySQL counts/counters with automatic fallback via PublicData
-$customCounters = PublicData::counters();
-$trainingCount = count(PublicData::trainingPrograms());
+// Real MySQL counts or Admin-managed counters table (no fake invented achievements)
+$customCounters = [];
+$trainingCount = 0;
 $internCount = count(PublicData::internships());
+if (Database::isAvailable()) {
+    try {
+        $customCounters = Database::fetchAll('SELECT label, value_text, icon FROM counters WHERE status = "active" ORDER BY sort_order, id LIMIT 4');
+    } catch (\Throwable) {
+        $customCounters = [];
+    }
+    try {
+        $trainingCount = (int) Database::fetchValue('SELECT COUNT(*) FROM training_programs WHERE status = "active"', [], 0);
+    } catch (\Throwable) {
+        $trainingCount = 0;
+    }
+}
 $displayCounters = !empty($customCounters) ? $customCounters : [
     ['label' => 'ACTIVE SERVICES', 'value_text' => (string) $allServiceCount, 'icon' => 'bi-gear-wide-connected'],
     ['label' => 'INTERNSHIP TRACKS', 'value_text' => (string) $internCount, 'icon' => 'bi-mortarboard'],
