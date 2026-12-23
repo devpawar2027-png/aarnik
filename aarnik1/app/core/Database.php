@@ -9,6 +9,7 @@ use PDOException;
 final class Database
 {
     private static ?PDO $pdo = null;
+    private static bool $connectionFailed = false;
     private static ?string $lastError = null;
 
     public static function connect(
@@ -33,7 +34,7 @@ final class Database
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-            PDO::ATTR_TIMEOUT => 5,
+            PDO::ATTR_TIMEOUT => 2,
         ]);
     }
 
@@ -42,15 +43,38 @@ final class Database
         if (self::$pdo instanceof PDO) {
             return self::$pdo;
         }
+        // Avoid repeated slow TCP connection timeouts within the same request
+        if (self::$connectionFailed) {
+            return null;
+        }
+        // On serverless deployments without explicit DB_HOST configured, fail fast to fallback
+        $envHost = trim((string) Env::get('DB_HOST', ''));
+        if (getenv('VERCEL') === '1' && ($envHost === '' || $envHost === '127.0.0.1' || strtolower($envHost) === 'localhost')) {
+            self::$connectionFailed = true;
+            self::$lastError = 'No external MySQL DB_HOST configured in Vercel environment.';
+            return null;
+        }
         try {
             self::$pdo = self::connect();
             self::$lastError = null;
+            self::$connectionFailed = false;
             return self::$pdo;
         } catch (PDOException $e) {
+            self::$connectionFailed = true;
             self::$lastError = $e->getMessage();
             error_log('[DB Connection Error] ' . $e->getMessage());
             return null;
         }
+    }
+
+    /**
+     * Reset cached connection state (useful for reconnection checks and tests).
+     */
+    public static function resetConnectionState(): void
+    {
+        self::$pdo = null;
+        self::$connectionFailed = false;
+        self::$lastError = null;
     }
 
     public static function isAvailable(): bool

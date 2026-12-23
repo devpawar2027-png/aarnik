@@ -134,6 +134,7 @@ final class AdminCrudController
         try {
             $id = Database::insert($meta['table'], $data);
             Cache::clearAll();
+            \App\Services\PublicData::refreshCatalogCache();
             Auth::log('create', $key, $id, 'Created record in ' . $meta['table']);
             Session::flash('success', 'Record created successfully.');
         } catch (\Throwable $e) {
@@ -157,6 +158,7 @@ final class AdminCrudController
         try {
             Database::update($meta['table'], $data, 'id = ?', [$id]);
             Cache::clearAll();
+            \App\Services\PublicData::refreshCatalogCache();
             Auth::log('update', $key, $id, 'Updated record #' . $id . ' in ' . $meta['table']);
             Session::flash('success', 'Record updated successfully.');
         } catch (\Throwable $e) {
@@ -180,6 +182,7 @@ final class AdminCrudController
         try {
             Database::delete($meta['table'], 'id = ?', [$id]);
             Cache::clearAll();
+            \App\Services\PublicData::refreshCatalogCache();
             Auth::log('delete', $key, $id, 'Deleted record #' . $id . ' from ' . $meta['table']);
             Session::flash('success', 'Record deleted successfully.');
         } catch (\Throwable $e) {

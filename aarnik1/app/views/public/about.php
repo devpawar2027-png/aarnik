@@ -1,31 +1,12 @@
 <?php
-use App\Core\Database;
 use App\Services\PublicData;
 
 $s = PublicData::settings();
 $serviceCount = count(PublicData::services(true));
 $internCount = count(PublicData::internships());
-$trainingCount = 0;
-$portfolioCount = 0;
-$customCounters = [];
-
-if (Database::isAvailable()) {
-    try {
-        $customCounters = Database::fetchAll('SELECT label, value_text, icon FROM counters WHERE status = "active" ORDER BY sort_order, id LIMIT 4');
-    } catch (\Throwable) {
-        $customCounters = [];
-    }
-    try {
-        $trainingCount = (int) Database::fetchValue('SELECT COUNT(*) FROM training_programs WHERE status = "active"', [], 0);
-    } catch (\Throwable) {
-        $trainingCount = 0;
-    }
-    try {
-        $portfolioCount = (int) Database::fetchValue('SELECT COUNT(*) FROM portfolio_projects WHERE status = "active"', [], 0);
-    } catch (\Throwable) {
-        $portfolioCount = 0;
-    }
-}
+$trainingCount = count(PublicData::trainingPrograms());
+$portfolioCount = count(PublicData::portfolio());
+$customCounters = PublicData::counters();
 
 $displayCounters = !empty($customCounters) ? $customCounters : [
     ['label' => 'ACTIVE SERVICES', 'value_text' => (string) $serviceCount, 'icon' => 'bi-gear-wide-connected'],

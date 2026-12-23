@@ -9,16 +9,32 @@ function e(mixed $value): string
     return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function is_vercel(): bool
+{
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+    return getenv('VERCEL') === '1' || str_ends_with($host, '.vercel.app');
+}
+
 function base_url(): string
 {
     $configured = trim((string) Env::get('APP_URL', ''));
-    // Auto-detect base path dynamically so both /aarnik and /aarnik1 work seamlessly
     $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
     $dir = rtrim(dirname($scriptName), '/');
     if (str_ends_with($dir, '/public')) {
         $dir = substr($dir, 0, -strlen('/public'));
     }
-    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    if (str_ends_with($dir, '/api')) {
+        $dir = substr($dir, 0, -strlen('/api'));
+    }
+    if (is_vercel()) {
+        $dir = '';
+    }
+    $forwardedProto = strtolower(trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''))[0]));
+    $isHttps = $forwardedProto === 'https'
+        || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || strtolower((string) ($_SERVER['HTTP_X_FORWARDED_SSL'] ?? '')) === 'on'
+        || is_vercel();
+    $scheme = $isHttps ? 'https' : 'http';
     $host = $_SERVER['HTTP_HOST'] ?? '';
     if ($host !== '') {
         return $scheme . '://' . $host . $dir;
@@ -33,23 +49,14 @@ function url(string $path = ''): string
     return $path === '' ? $base . '/' : $base . '/' . $path;
 }
 
-
 function asset(string $path): string
 {
-    $host = $_SERVER['HTTP_HOST'] ?? '';
-
-    if (
-        getenv('VERCEL') === '1' ||
-        str_ends_with($host, '.vercel.app')
-    ) {
+    if (is_vercel()) {
         return '/assets/' . ltrim($path, '/');
     }
 
     return base_url() . '/public/assets/' . ltrim($path, '/');
 }
-
-
-
 
 function upload_url(?string $path): ?string
 {
@@ -58,6 +65,13 @@ function upload_url(?string $path): ?string
     }
     if (str_starts_with($path, 'http://') || str_starts_with($path, 'https://')) {
         return $path;
+    }
+    if (is_vercel()) {
+        $clean = ltrim($path, '/');
+        if (str_starts_with($clean, 'public/')) {
+            $clean = substr($clean, strlen('public/'));
+        }
+        return base_url() . '/' . $clean;
     }
     if (str_starts_with($path, 'uploads/')) {
         return base_url() . '/public/' . ltrim($path, '/');
@@ -78,13 +92,19 @@ function current_path(): string
     if (str_ends_with($baseDir, '/public')) {
         $baseDir = substr($baseDir, 0, -strlen('/public'));
     }
-    if ($baseDir !== '' && str_starts_with($uri, $baseDir)) {
+    if (str_ends_with($baseDir, '/api')) {
+        $baseDir = substr($baseDir, 0, -strlen('/api'));
+    }
+    if (!is_vercel() && $baseDir !== '' && str_starts_with($uri, $baseDir)) {
         $uri = substr($uri, strlen($baseDir));
     }
     if (str_starts_with($uri, '/public/')) {
         $uri = substr($uri, strlen('/public'));
     } elseif ($uri === '/public') {
         $uri = '/';
+    }
+    if (str_starts_with($uri, '/api/index.php')) {
+        $uri = substr($uri, strlen('/api/index.php'));
     }
     $normalized = '/' . trim($uri, '/');
     return $normalized === '' ? '/' : $normalized;

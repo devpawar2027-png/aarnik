@@ -12,11 +12,12 @@ final class ApiController
     {
         $dbOk = Database::isAvailable();
         json_response([
-            'ok' => $dbOk,
-            'database' => $dbOk ? 'connected' : 'unavailable',
+            'ok' => true,
+            'database' => $dbOk ? 'connected' : 'unavailable_using_fallback',
+            'data_mode' => $dbOk ? 'live_mysql' : 'readonly_fallback',
             'app' => 'Aarnik Technology PHP',
             'timestamp' => date('c'),
-        ], $dbOk ? 200 : 503);
+        ], $dbOk ? 200 : 200);
     }
 
     public function services(): void
@@ -33,14 +34,7 @@ final class ApiController
 
     public function trainingCourses(): void
     {
-        $items = [];
-        if (Database::isAvailable()) {
-            try {
-                $items = Database::fetchAll('SELECT * FROM training_programs WHERE status = "active" ORDER BY sort_order, title');
-            } catch (\Throwable) {
-                $items = [];
-            }
-        }
+        $items = PublicData::trainingPrograms();
         json_response(['ok' => true, 'count' => count($items), 'data' => $items]);
     }
 }

@@ -4,12 +4,20 @@
     "functions": {
         "api/index.php": {
             "runtime": "vercel-php@0.9.0",
-            "includeFiles": "{app,config,routes,public,storage,vendor}/**"
+            "includeFiles": "{app,config,routes,public,storage/fallback,vendor}/**"
         }
     },
     "routes": [
         {
             "src": "/(.*\\.[pP][hH][pP])(/.*)?$",
+            "status": 404
+        },
+        {
+            "src": "/(?:app|config|routes|database|storage)(?:/.*)?$",
+            "status": 404
+        },
+        {
+            "src": "/(?:\\.env.*|.*\\.sql|composer\\.(?:json|lock)|README\\.md)$",
             "status": 404
         },
         {

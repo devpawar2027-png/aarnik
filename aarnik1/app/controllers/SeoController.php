@@ -3,7 +3,6 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Database;
 use App\Services\PublicData;
 
 final class SeoController
@@ -25,19 +24,23 @@ final class SeoController
         foreach (PublicData::internships() as $i) {
             $urls[] = '/internship/' . $i['slug'];
         }
-        if (Database::isAvailable()) {
-            foreach (Database::fetchAll('SELECT slug FROM products WHERE status = "active"') as $p) {
-                $urls[] = '/products/' . $p['slug'];
-            }
-            foreach (Database::fetchAll('SELECT slug FROM portfolio_projects WHERE status = "active"') as $p) {
-                $urls[] = '/portfolio/' . $p['slug'];
-            }
-            foreach (Database::fetchAll('SELECT slug FROM blogs WHERE status = "published"') as $b) {
-                $urls[] = '/blogs/' . $b['slug'];
-            }
-            foreach (Database::fetchAll('SELECT slug FROM jobs WHERE status = "active"') as $j) {
-                $urls[] = '/careers/' . $j['slug'];
-            }
+        foreach (PublicData::trainingPrograms() as $t) {
+            $urls[] = '/training/' . $t['slug'];
+        }
+        foreach (PublicData::products() as $p) {
+            $urls[] = '/products/' . $p['slug'];
+        }
+        foreach (PublicData::portfolio() as $p) {
+            $urls[] = '/portfolio/' . $p['slug'];
+        }
+        foreach (PublicData::blogs() as $b) {
+            $urls[] = '/blogs/' . $b['slug'];
+        }
+        foreach (PublicData::jobs() as $j) {
+            $urls[] = '/careers/' . $j['slug'];
+        }
+        foreach (PublicData::hireRoles() as $h) {
+            $urls[] = '/hire/' . $h['slug'];
         }
 
         echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
