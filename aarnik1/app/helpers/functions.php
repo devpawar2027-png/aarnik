@@ -33,10 +33,16 @@ function url(string $path = ''): string
     return $path === '' ? $base . '/' : $base . '/' . $path;
 }
 
+
 function asset(string $path): string
 {
+    if (getenv('VERCEL') === '1') {
+        return '/assets/' . ltrim($path, '/');
+    }
+
     return base_url() . '/public/assets/' . ltrim($path, '/');
 }
+
 
 function upload_url(?string $path): ?string
 {
