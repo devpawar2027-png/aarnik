@@ -12,8 +12,20 @@
             "status": 404
         },
         {
-            "src": "/(.*\\.(css|js|png|jpg|jpeg|gif|svg|webp|ico|woff|woff2|ttf|otf))$",
-            "dest": "/$1"
+            "src": "/assets/(.*)",
+            "dest": "/assets/$1"
+        },
+        {
+            "src": "/uploads/(.*)",
+            "dest": "/uploads/$1"
+        },
+        {
+            "src": "/favicon.ico",
+            "dest": "/favicon.ico"
+        },
+        {
+            "src": "/favicon.png",
+            "dest": "/favicon.png"
         },
         {
             "src": "/(.*)",
