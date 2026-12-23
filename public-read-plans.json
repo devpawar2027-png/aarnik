@@ -1,0 +1,1287 @@
+{
+  "SELECT * FROM blog_categories WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "blog_categories",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM clients WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "clients",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM clients WHERE status = \"active\" ORDER BY sort_order LIMIT 8": {
+    "table": "clients",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ],
+    "limit": 8
+  },
+  "SELECT * FROM company_apps WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "company_apps",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM company_gallery WHERE status = \"active\" ORDER BY sort_order, event_date DESC": {
+    "table": "company_gallery",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "event_date",
+        true
+      ]
+    ]
+  },
+  "SELECT * FROM engagement_models WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "engagement_models",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM faqs WHERE status = \"active\" ORDER BY sort_order, id": {
+    "table": "faqs",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM hero_slides WHERE status = \"active\" ORDER BY sort_order, id": {
+    "table": "hero_slides",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM hire_roles WHERE slug = ? AND status = \"active\" LIMIT 1": {
+    "table": "hire_roles",
+    "columns": "*",
+    "filters": [
+      [
+        "slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "limit": 1
+  },
+  "SELECT * FROM homepage_sections ORDER BY sort_order": {
+    "table": "homepage_sections",
+    "columns": "*",
+    "filters": [],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM infrastructure WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "infrastructure",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM internship_categories WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "internship_categories",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM jobs WHERE slug = ? AND status = \"active\" LIMIT 1": {
+    "table": "jobs",
+    "columns": "*",
+    "filters": [
+      [
+        "slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "limit": 1
+  },
+  "SELECT * FROM jobs WHERE status = \"active\" ORDER BY sort_order, id DESC": {
+    "table": "jobs",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        true
+      ]
+    ]
+  },
+  "SELECT * FROM navigation_items WHERE location = ? AND status = \"active\" ORDER BY sort_order, id": {
+    "table": "navigation_items",
+    "columns": "*",
+    "filters": [
+      [
+        "location",
+        "=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM pages WHERE slug = ? AND status = \"active\" LIMIT 1": {
+    "table": "pages",
+    "columns": "*",
+    "filters": [
+      [
+        "slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "limit": 1
+  },
+  "SELECT * FROM portfolio_categories WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "portfolio_categories",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM product_categories WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "product_categories",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM seo_metadata WHERE page_key = ? LIMIT 1": {
+    "table": "seo_metadata",
+    "columns": "*",
+    "filters": [
+      [
+        "page_key",
+        "=",
+        0,
+        true
+      ]
+    ],
+    "order": [],
+    "limit": 1
+  },
+  "SELECT * FROM service_categories WHERE status = \"active\" ORDER BY sort_order, name": {
+    "table": "service_categories",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "name",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM service_faqs WHERE service_id = ? ORDER BY sort_order, id": {
+    "table": "service_faqs",
+    "columns": "*",
+    "filters": [
+      [
+        "service_id",
+        "=",
+        0,
+        true
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM service_features WHERE service_id = ? ORDER BY sort_order, id": {
+    "table": "service_features",
+    "columns": "*",
+    "filters": [
+      [
+        "service_id",
+        "=",
+        0,
+        true
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM service_technologies WHERE service_id = ? ORDER BY sort_order, id": {
+    "table": "service_technologies",
+    "columns": "*",
+    "filters": [
+      [
+        "service_id",
+        "=",
+        0,
+        true
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM team_members WHERE status = \"active\" ORDER BY sort_order": {
+    "table": "team_members",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM team_members WHERE status = \"active\" ORDER BY sort_order LIMIT 4": {
+    "table": "team_members",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ],
+    "limit": 4
+  },
+  "SELECT * FROM technologies WHERE status = \"active\" ORDER BY category, sort_order": {
+    "table": "technologies",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "category",
+        false
+      ],
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM technologies WHERE status = \"active\" ORDER BY sort_order LIMIT 12": {
+    "table": "technologies",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ],
+    "limit": 12
+  },
+  "SELECT * FROM testimonials WHERE status = \"approved\" ORDER BY sort_order": {
+    "table": "testimonials",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "approved",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM testimonials WHERE status = \"approved\" ORDER BY sort_order LIMIT 6": {
+    "table": "testimonials",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "approved",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ],
+    "limit": 6
+  },
+  "SELECT * FROM training_programs WHERE slug = ? AND status = \"active\" LIMIT 1": {
+    "table": "training_programs",
+    "columns": "*",
+    "filters": [
+      [
+        "slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "limit": 1
+  },
+  "SELECT * FROM training_programs WHERE status = \"active\" ORDER BY sort_order, title": {
+    "table": "training_programs",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "title",
+        false
+      ]
+    ]
+  },
+  "SELECT * FROM workshops WHERE status = \"active\" ORDER BY sort_order, event_date DESC": {
+    "table": "workshops",
+    "columns": "*",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "event_date",
+        true
+      ]
+    ]
+  },
+  "SELECT COUNT(*) FROM portfolio_projects WHERE status = \"active\"": {
+    "table": "portfolio_projects",
+    "columns": "COUNT(*)",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": []
+  },
+  "SELECT COUNT(*) FROM training_programs WHERE status = \"active\"": {
+    "table": "training_programs",
+    "columns": "COUNT(*)",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": []
+  },
+  "SELECT b.*, c.name AS category_name FROM blogs b LEFT JOIN blog_categories c ON c.id = b.category_id WHERE b.slug = ? AND b.status = \"published\" LIMIT 1": {
+    "table": "blogs",
+    "columns": "b.*, c.name AS category_name",
+    "filters": [
+      [
+        "b.slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "b.status",
+        "=",
+        "published",
+        false
+      ]
+    ],
+    "order": [],
+    "join": [
+      "LEFT",
+      "blog_categories",
+      "id",
+      "category_id",
+      "c",
+      "b"
+    ],
+    "limit": 1
+  },
+  "SELECT b.*, c.name AS category_name FROM blogs b LEFT JOIN blog_categories c ON c.id = b.category_id WHERE b.status = \"published\" ORDER BY b.published_at DESC, b.id DESC LIMIT 3": {
+    "table": "blogs",
+    "columns": "b.*, c.name AS category_name",
+    "filters": [
+      [
+        "b.status",
+        "=",
+        "published",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "b.published_at",
+        true
+      ],
+      [
+        "b.id",
+        true
+      ]
+    ],
+    "join": [
+      "LEFT",
+      "blog_categories",
+      "id",
+      "category_id",
+      "c",
+      "b"
+    ],
+    "limit": 3
+  },
+  "SELECT i.*, c.name AS category_name FROM internships i LEFT JOIN internship_categories c ON c.id = i.category_id WHERE i.slug = ? AND i.status = \"active\" LIMIT 1": {
+    "table": "internships",
+    "columns": "i.*, c.name AS category_name",
+    "filters": [
+      [
+        "i.slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "i.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "join": [
+      "LEFT",
+      "internship_categories",
+      "id",
+      "category_id",
+      "c",
+      "i"
+    ],
+    "limit": 1
+  },
+  "SELECT i.*, c.name AS category_name FROM internships i LEFT JOIN internship_categories c ON c.id = i.category_id WHERE i.status = \"active\" ORDER BY i.sort_order, i.title": {
+    "table": "internships",
+    "columns": "i.*, c.name AS category_name",
+    "filters": [
+      [
+        "i.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "i.sort_order",
+        false
+      ],
+      [
+        "i.title",
+        false
+      ]
+    ],
+    "join": [
+      "LEFT",
+      "internship_categories",
+      "id",
+      "category_id",
+      "c",
+      "i"
+    ]
+  },
+  "SELECT id, name, slug, short_description, icon FROM services WHERE category_id = ? AND id != ? AND status = \"active\" ORDER BY sort_order LIMIT 4": {
+    "table": "services",
+    "columns": "id, name, slug, short_description, icon",
+    "filters": [
+      [
+        "category_id",
+        "=",
+        0,
+        true
+      ],
+      [
+        "id",
+        "!=",
+        1,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ],
+    "limit": 4
+  },
+  "SELECT id, title, department FROM jobs WHERE status = \"active\" ORDER BY sort_order, id DESC": {
+    "table": "jobs",
+    "columns": "id, title, department",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        true
+      ]
+    ]
+  },
+  "SELECT label, value_text, icon FROM counters WHERE status = \"active\" ORDER BY sort_order, id LIMIT 4": {
+    "table": "counters",
+    "columns": "label, value_text, icon",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ],
+    "limit": 4
+  },
+  "SELECT name, slug, short_description, is_demo FROM products WHERE id != ? AND status = \"active\" ORDER BY sort_order LIMIT 3": {
+    "table": "products",
+    "columns": "name, slug, short_description, is_demo",
+    "filters": [
+      [
+        "id",
+        "!=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ],
+    "limit": 3
+  },
+  "SELECT p.*, c.name AS category_name FROM portfolio_projects p LEFT JOIN portfolio_categories c ON c.id = p.category_id WHERE p.slug = ? AND p.status = \"active\" LIMIT 1": {
+    "table": "portfolio_projects",
+    "columns": "p.*, c.name AS category_name",
+    "filters": [
+      [
+        "p.slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "p.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "join": [
+      "LEFT",
+      "portfolio_categories",
+      "id",
+      "category_id",
+      "c",
+      "p"
+    ],
+    "limit": 1
+  },
+  "SELECT p.*, c.name AS category_name FROM portfolio_projects p LEFT JOIN portfolio_categories c ON c.id = p.category_id WHERE p.status = \"active\" ORDER BY p.is_featured DESC, p.sort_order LIMIT 6": {
+    "table": "portfolio_projects",
+    "columns": "p.*, c.name AS category_name",
+    "filters": [
+      [
+        "p.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "p.is_featured",
+        true
+      ],
+      [
+        "p.sort_order",
+        false
+      ]
+    ],
+    "join": [
+      "LEFT",
+      "portfolio_categories",
+      "id",
+      "category_id",
+      "c",
+      "p"
+    ],
+    "limit": 6
+  },
+  "SELECT p.*, c.name AS category_name FROM products p LEFT JOIN product_categories c ON c.id = p.category_id WHERE p.slug = ? AND p.status = \"active\" LIMIT 1": {
+    "table": "products",
+    "columns": "p.*, c.name AS category_name",
+    "filters": [
+      [
+        "p.slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "p.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "join": [
+      "LEFT",
+      "product_categories",
+      "id",
+      "category_id",
+      "c",
+      "p"
+    ],
+    "limit": 1
+  },
+  "SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM portfolio_projects p LEFT JOIN portfolio_categories c ON c.id = p.category_id WHERE p.status = \"active\" ORDER BY p.sort_order, p.title": {
+    "table": "portfolio_projects",
+    "columns": "p.*, c.name AS category_name, c.slug AS category_slug",
+    "filters": [
+      [
+        "p.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "p.sort_order",
+        false
+      ],
+      [
+        "p.title",
+        false
+      ]
+    ],
+    "join": [
+      "LEFT",
+      "portfolio_categories",
+      "id",
+      "category_id",
+      "c",
+      "p"
+    ]
+  },
+  "SELECT p.*, c.name AS category_name, c.slug AS category_slug FROM products p LEFT JOIN product_categories c ON c.id = p.category_id WHERE p.status = \"active\" ORDER BY p.sort_order, p.name": {
+    "table": "products",
+    "columns": "p.*, c.name AS category_name, c.slug AS category_slug",
+    "filters": [
+      [
+        "p.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "p.sort_order",
+        false
+      ],
+      [
+        "p.name",
+        false
+      ]
+    ],
+    "join": [
+      "LEFT",
+      "product_categories",
+      "id",
+      "category_id",
+      "c",
+      "p"
+    ]
+  },
+  "SELECT s.*, c.name AS category_name, c.slug AS category_slug FROM services s INNER JOIN service_categories c ON c.id = s.category_id ORDER BY s.sort_order, s.name": {
+    "table": "services",
+    "columns": "s.*, c.name AS category_name, c.slug AS category_slug",
+    "filters": [],
+    "order": [
+      [
+        "s.sort_order",
+        false
+      ],
+      [
+        "s.name",
+        false
+      ]
+    ],
+    "join": [
+      "INNER",
+      "service_categories",
+      "id",
+      "category_id",
+      "c",
+      "s"
+    ]
+  },
+  "SELECT s.*, c.name AS category_name, c.slug AS category_slug FROM services s INNER JOIN service_categories c ON c.id = s.category_id WHERE s.slug = ? AND s.status = \"active\" LIMIT 1": {
+    "table": "services",
+    "columns": "s.*, c.name AS category_name, c.slug AS category_slug",
+    "filters": [
+      [
+        "s.slug",
+        "=",
+        0,
+        true
+      ],
+      [
+        "s.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [],
+    "join": [
+      "INNER",
+      "service_categories",
+      "id",
+      "category_id",
+      "c",
+      "s"
+    ],
+    "limit": 1
+  },
+  "SELECT s.*, c.name AS category_name, c.slug AS category_slug FROM services s INNER JOIN service_categories c ON c.id = s.category_id WHERE s.status = \"active\" ORDER BY s.sort_order, s.name": {
+    "table": "services",
+    "columns": "s.*, c.name AS category_name, c.slug AS category_slug",
+    "filters": [
+      [
+        "s.status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "s.sort_order",
+        false
+      ],
+      [
+        "s.name",
+        false
+      ]
+    ],
+    "join": [
+      "INNER",
+      "service_categories",
+      "id",
+      "category_id",
+      "c",
+      "s"
+    ]
+  },
+  "SELECT setting_key, setting_value FROM website_settings": {
+    "table": "website_settings",
+    "columns": "setting_key, setting_value",
+    "filters": [],
+    "order": []
+  },
+  "SELECT slug FROM blogs WHERE status = \"published\"": {
+    "table": "blogs",
+    "columns": "slug",
+    "filters": [
+      [
+        "status",
+        "=",
+        "published",
+        false
+      ]
+    ],
+    "order": []
+  },
+  "SELECT slug FROM jobs WHERE status = \"active\"": {
+    "table": "jobs",
+    "columns": "slug",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": []
+  },
+  "SELECT slug FROM portfolio_projects WHERE status = \"active\"": {
+    "table": "portfolio_projects",
+    "columns": "slug",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": []
+  },
+  "SELECT slug FROM products WHERE status = \"active\"": {
+    "table": "products",
+    "columns": "slug",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": []
+  },
+  "SELECT t.name, t.slug FROM blog_tags t INNER JOIN blog_tag_map m ON m.tag_id = t.id WHERE m.blog_id = ?": {
+    "table": "blog_tags",
+    "columns": "t.name, t.slug",
+    "filters": [
+      [
+        "m.blog_id",
+        "=",
+        0,
+        true
+      ]
+    ],
+    "order": [],
+    "join": [
+      "INNER",
+      "blog_tag_map",
+      "tag_id",
+      "id",
+      "m",
+      "t"
+    ]
+  },
+  "SELECT title, image FROM company_gallery WHERE status = \"active\" ORDER BY sort_order, id LIMIT 8": {
+    "table": "company_gallery",
+    "columns": "title, image",
+    "filters": [
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ],
+      [
+        "id",
+        false
+      ]
+    ],
+    "limit": 8
+  },
+  "SELECT title, slug, duration, eligibility FROM internships WHERE id != ? AND status = \"active\" ORDER BY sort_order LIMIT 4": {
+    "table": "internships",
+    "columns": "title, slug, duration, eligibility",
+    "filters": [
+      [
+        "id",
+        "!=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "active",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "sort_order",
+        false
+      ]
+    ],
+    "limit": 4
+  },
+  "SELECT title, slug, published_at FROM blogs WHERE id != ? AND status = \"published\" ORDER BY published_at DESC LIMIT 4": {
+    "table": "blogs",
+    "columns": "title, slug, published_at",
+    "filters": [
+      [
+        "id",
+        "!=",
+        0,
+        true
+      ],
+      [
+        "status",
+        "=",
+        "published",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "published_at",
+        true
+      ]
+    ],
+    "limit": 4
+  },
+  "SELECT b.*, c.name AS category_name, c.slug AS category_slug FROM blogs b LEFT JOIN blog_categories c ON c.id = b.category_id WHERE b.status = \"published\" ORDER BY b.published_at DESC, b.id DESC": {
+    "table": "blogs",
+    "columns": "b.*, c.name AS category_name, c.slug AS category_slug",
+    "filters": [
+      [
+        "b.status",
+        "=",
+        "published",
+        false
+      ]
+    ],
+    "order": [
+      [
+        "b.published_at",
+        true
+      ],
+      [
+        "b.id",
+        true
+      ]
+    ],
+    "join": [
+      "LEFT",
+      "blog_categories",
+      "id",
+      "category_id",
+      "c",
+      "b"
+    ]
+  }
+}
