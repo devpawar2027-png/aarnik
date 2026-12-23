@@ -36,12 +36,18 @@ function url(string $path = ''): string
 
 function asset(string $path): string
 {
-    if (getenv('VERCEL') === '1') {
+    $host = $_SERVER['HTTP_HOST'] ?? '';
+
+    if (
+        getenv('VERCEL') === '1' ||
+        str_ends_with($host, '.vercel.app')
+    ) {
         return '/assets/' . ltrim($path, '/');
     }
 
     return base_url() . '/public/assets/' . ltrim($path, '/');
 }
+
 
 
 
