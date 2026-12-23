@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.aarniktechnology.com/sitemap.xml
