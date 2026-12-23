@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Flutter">
-  <path fill="#45D1FD" d="M36 6 12 30l7.5 7.5L51 6H36z"/>
-  <path fill="#45D1FD" d="M36 30 23 43l7.5 7.5L51 30H36z"/>
-  <path fill="#02539A" d="M30.5 50.5 36 56h15L38 43l-7.5 7.5z"/>
-  <path fill="#01579B" opacity=".55" d="M23 43l7.5 7.5 7.5-7.5-7.5-7.5z"/>
-</svg>

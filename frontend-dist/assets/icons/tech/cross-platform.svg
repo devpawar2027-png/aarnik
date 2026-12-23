@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cross Platform">
-  <rect x="6" y="14" width="40" height="28" rx="4" fill="#2C4E84"/>
-  <rect x="10" y="18" width="32" height="20" rx="2" fill="#EEF3FA"/>
-  <rect x="38" y="24" width="20" height="30" rx="4" fill="#ED3237"/>
-  <rect x="41" y="28" width="14" height="20" rx="2" fill="#FFFFFF"/>
-  <circle cx="48" cy="51" r="1.5" fill="#FFFFFF"/>
-  <path fill="#2C4E84" d="M18 42h16v4h-16zM14 46h22v3H14z"/>
-</svg>
