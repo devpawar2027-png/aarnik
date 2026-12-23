@@ -12,20 +12,16 @@
             "status": 404
         },
         {
-            "src": "/assets/(.*)",
-            "dest": "/assets/$1"
+            "src": "/(?:public/)?(assets/.*)",
+            "dest": "/$1"
         },
         {
-            "src": "/uploads/(.*)",
-            "dest": "/uploads/$1"
+            "src": "/(?:public/)?(uploads/.*)",
+            "dest": "/$1"
         },
         {
-            "src": "/favicon.ico",
-            "dest": "/favicon.ico"
-        },
-        {
-            "src": "/favicon.png",
-            "dest": "/favicon.png"
+            "src": "/(favicon\\.ico|favicon\\.png)",
+            "dest": "/$1"
         },
         {
             "src": "/(.*)",
