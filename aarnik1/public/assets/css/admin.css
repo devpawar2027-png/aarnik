@@ -1,0 +1,236 @@
+/* Aarnik Technology — Admin Panel Styling
+ * Exact logo palette: Corporate Blue #2C4E84 | Brand Red #ED3237
+ */
+:root {
+  --brand-blue: #2C4E84;
+  --brand-blue-dark: #1F3963;
+  --brand-red: #ED3237;
+  --brand-red-dark: #C92429;
+  --dark-navy: #10243E;
+  --bg-light: #F4F6FA;
+  --border-color: #E2E8F0;
+  --text-primary: #263244;
+  --text-muted: #5A6B82;
+  --sidebar-width: 265px;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.admin-logo-img {
+  display: block;
+  height: 36px;
+  width: auto;
+  max-width: 165px;
+  object-fit: contain;
+  background: #FFFFFF;
+  padding: 5px 10px;
+  border-radius: 6px;
+  filter: none !important;
+  box-shadow: none !important;
+}
+.login-logo-img {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 186px;
+  object-fit: contain;
+  margin: 0 auto 14px;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+.admin-wrapper { display: flex; min-height: 100vh; }
+
+.admin-sidebar {
+  width: var(--sidebar-width);
+  background: var(--brand-blue);
+  color: rgba(255,255,255,.9);
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  overflow-y: auto;
+  z-index: 1040;
+  transition: transform .25s ease;
+}
+.admin-sidebar-header {
+  padding: 16px 18px;
+  background: var(--dark-navy);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sidebar-section-label {
+  font-size: .68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: rgba(255,255,255,.55);
+  padding: 14px 18px 6px;
+}
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px;
+  color: rgba(255,255,255,.86);
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: all .15s ease;
+}
+.admin-nav-link i { font-size: 1rem; width: 18px; text-align: center; }
+.admin-nav-link:hover {
+  background: rgba(255,255,255,.09);
+  color: #FFFFFF;
+}
+.admin-nav-link.active {
+  background: rgba(16, 36, 62, .45);
+  color: #FFFFFF;
+  border-left-color: var(--brand-red);
+  font-weight: 600;
+}
+.admin-nav-link.group-active {
+  background: rgba(16, 36, 62, .28);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.admin-nav-sublink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px 7px 42px;
+  color: rgba(255,255,255,.78);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+  transition: all .15s ease;
+}
+.admin-nav-sublink:hover {
+  color: #FFFFFF;
+  background: rgba(255,255,255,.07);
+}
+.admin-nav-sublink.active {
+  color: #FFFFFF;
+  background: rgba(16,36,62,.42);
+  border-left-color: var(--brand-red);
+  font-weight: 600;
+}
+.sidebar-search-input::placeholder { color: rgba(255,255,255,.55); }
+.sidebar-search-input:focus {
+  background: rgba(255,255,255,.18) !important;
+  color: #FFFFFF !important;
+  box-shadow: none;
+}
+.sidebar-caret { transition: transform .2s ease; opacity: .75; }
+.admin-nav-link[aria-expanded="true"] .sidebar-caret { transform: rotate(180deg); }
+
+.admin-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.admin-topbar {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+.admin-content { padding: 24px; flex: 1; }
+
+.stat-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  height: 100%;
+  box-shadow: 0 2px 6px rgba(16,36,62,.04);
+}
+.stat-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 1.25rem;
+  background: #EEF3FA;
+  color: var(--brand-blue);
+}
+.stat-icon.red { background: #FDECEC; color: var(--brand-red); }
+.stat-value { font-size: 1.65rem; font-weight: 800; color: var(--dark-navy); line-height: 1.1; }
+.stat-label { font-size: .8rem; color: var(--text-muted); font-weight: 600; }
+
+.panel-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(16,36,62,.04);
+}
+.panel-card .card-header {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--dark-navy);
+}
+
+.btn-brand-blue {
+  background: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.btn-brand-blue:hover { background: var(--brand-blue-dark); border-color: var(--brand-blue-dark); color: #FFFFFF; }
+.btn-brand-red {
+  background: var(--brand-red);
+  border-color: var(--brand-red);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+.btn-brand-red:hover { background: var(--brand-red-dark); border-color: var(--brand-red-dark); color: #FFFFFF; }
+
+.admin-login-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--dark-navy) 0%, var(--brand-blue) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.admin-login-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 36px 32px;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: 0 22px 50px rgba(0,0,0,.22);
+}
+
+.table thead th {
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+  background: #F8FAFC;
+  border-bottom-width: 1px;
+}
+.table td { vertical-align: middle; font-size: .88rem; }
+
+@media (max-width: 991.98px) {
+  .admin-sidebar { transform: translateX(-100%); }
+  .admin-sidebar.open { transform: translateX(0); box-shadow: 0 0 40px rgba(0,0,0,.35); }
+  .admin-main { margin-left: 0; }
+}

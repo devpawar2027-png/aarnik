@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ecommerce Development">
+  <path fill="none" stroke="#2C4E84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M8 14h8l6 26h26l6-18H19"/>
+  <path fill="#ED3237" d="M22 25h29l-4 12H24z" opacity=".88"/>
+  <circle cx="25" cy="49" r="5" fill="#2C4E84"/>
+  <circle cx="45" cy="49" r="5" fill="#2C4E84"/>
+</svg>

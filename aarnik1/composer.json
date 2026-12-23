@@ -1,0 +1,20 @@
+{
+  "name": "aarnik-technology/corporate-website",
+  "description": "Aarnik Technology Corporate Website & CMS (PHP 8 + MySQL)",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "ext-json": "*",
+    "ext-mbstring": "*"
+  },
+  "suggest": {
+    "phpmailer/phpmailer": "Optional SMTP mailer (built-in socket SMTP client is included)"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "app/"
+    }
+  }
+}
