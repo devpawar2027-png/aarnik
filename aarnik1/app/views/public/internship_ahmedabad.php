@@ -6,14 +6,7 @@ use App\Services\PublicData;
 $s = PublicData::settings();
 $waDigits = preg_replace('/\D+/', '', $s['contact_whatsapp'] ?? $s['contact_phone']) ?? '';
 
-$galleryItems = [];
-if (Database::isAvailable()) {
-    try {
-        $galleryItems = Database::fetchAll('SELECT title, image FROM company_gallery WHERE status = "active" ORDER BY sort_order, id LIMIT 8');
-    } catch (\Throwable) {
-        $galleryItems = [];
-    }
-}
+$galleryItems = PublicData::gallery(8);
 
 $whyCards = [
     ['01', 'bi-code-square', 'Real-Time Live Projects', 'Hands-on exposure to industry-style web, mobile, and database architectures with clean Git workflows.', 'Live Project Experience', '#E8F0FE', '#2C4E84'],

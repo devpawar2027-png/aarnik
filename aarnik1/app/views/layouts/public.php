@@ -187,6 +187,19 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
             $webList = $filterNav($groupedServices['web-development']['services'] ?? []);
             $mobileList = $filterNav($groupedServices['mobile-development']['services'] ?? []);
             $marketingList = $filterNav($groupedServices['marketing']['services'] ?? []);
+            $extraCategories = [];
+            foreach ($groupedServices as $catSlug => $bundle) {
+                if (in_array($catSlug, ['web-development', 'mobile-development', 'marketing'], true)) {
+                    continue;
+                }
+                $extraItems = $filterNav($bundle['services'] ?? []);
+                if (!empty($extraItems)) {
+                    $extraCategories[] = [
+                        'name' => strtoupper((string) ($bundle['category']['name'] ?? $catSlug)),
+                        'services' => $extraItems,
+                    ];
+                }
+            }
             $webSplit = count($webList) > 0 ? (int) ceil(count($webList) / 2) : 0;
             $webCol1 = array_slice($webList, 0, $webSplit);
             $webCol2 = array_slice($webList, $webSplit);
@@ -194,7 +207,8 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
             <div class="dropdown-menu dropdown-menu-mega">
               <div class="mega-inner">
                 <div class="mega-grid">
-                  <!-- Column 1: WEB -->
+                  <!-- Column 1: WEB (single heading spanning both Web columns) -->
+                  <?php if (!empty($webCol1)): ?>
                   <div class="mega-col">
                     <div class="mega-col-title">WEB</div>
                     <div class="mega-list">
@@ -206,10 +220,12 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
                       <?php endforeach; ?>
                     </div>
                   </div>
+                  <?php endif; ?>
 
-                  <!-- Column 2: WEB Continued -->
+                  <!-- Column 2: WEB Continued (spacer aligns cleanly without duplicate WEB text) -->
+                  <?php if (!empty($webCol2)): ?>
                   <div class="mega-col">
-                    <div class="mega-col-title mega-col-title-cont">WEB</div>
+                    <div class="mega-col-title mega-col-title-spacer d-none d-xl-block" aria-hidden="true">&nbsp;</div>
                     <div class="mega-list">
                       <?php foreach ($webCol2 as $srv): ?>
                         <a class="mega-service-link" href="<?= e(url('services/' . $srv['slug'])) ?>">
@@ -219,8 +235,9 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
                       <?php endforeach; ?>
                     </div>
                   </div>
+                  <?php endif; ?>
 
-                  <!-- Column 3: MOBILE & MARKETING -->
+                  <!-- Column 3: MOBILE, MARKETING & any extra categories -->
                   <div class="mega-col">
                     <?php if (!empty($mobileList)): ?>
                       <div class="mega-col-title">MOBILE</div>
@@ -236,7 +253,7 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
 
                     <?php if (!empty($marketingList)): ?>
                       <div class="mega-col-title">MARKETING</div>
-                      <div class="mega-list">
+                      <div class="mega-list<?= !empty($extraCategories) ? ' mb-3' : '' ?>">
                         <?php foreach ($marketingList as $srv): ?>
                           <a class="mega-service-link" href="<?= e(url('services/' . $srv['slug'])) ?>">
                             <?= service_icon($srv, 22) ?>
@@ -245,6 +262,18 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
                         <?php endforeach; ?>
                       </div>
                     <?php endif; ?>
+
+                    <?php foreach ($extraCategories as $ec): ?>
+                      <div class="mega-col-title"><?= e($ec['name']) ?></div>
+                      <div class="mega-list mb-2">
+                        <?php foreach ($ec['services'] as $srv): ?>
+                          <a class="mega-service-link" href="<?= e(url('services/' . $srv['slug'])) ?>">
+                            <?= service_icon($srv, 22) ?>
+                            <span><?= e($srv['name']) ?></span>
+                          </a>
+                        <?php endforeach; ?>
+                      </div>
+                    <?php endforeach; ?>
                   </div>
                 </div>
 

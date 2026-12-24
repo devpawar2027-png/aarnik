@@ -21,7 +21,12 @@ final class FormController
             json_response(['ok' => false, 'message' => 'Submission rejected.'], 400);
         }
         if (!Database::isAvailable()) {
-            json_response(['ok' => false, 'message' => 'Database is temporarily unavailable. Your submission was NOT saved. Please try again later.'], 503);
+            $phone = \App\Services\PublicData::settings()['contact_phone'] ?? '+91 9586248516';
+            $email = \App\Services\PublicData::settings()['contact_email'] ?? 'info@aarniktechnology.com';
+            json_response([
+                'ok' => false,
+                'message' => "Database is temporarily unavailable so your submission was NOT saved. Please contact us directly at {$email} or {$phone}.",
+            ], 503);
         }
     }
 

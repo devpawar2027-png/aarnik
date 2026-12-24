@@ -9,6 +9,7 @@ use PDOException;
 final class Database
 {
     private static ?PDO $pdo = null;
+    private static bool $connectionFailed = false;
     private static ?string $lastError = null;
 
     public static function connect(
@@ -29,11 +30,14 @@ final class Database
             ? "mysql:host={$host};port={$port};dbname={$dbName};charset={$charset}"
             : "mysql:host={$host};port={$port};charset={$charset}";
 
+        $isVercel = getenv('VERCEL') === '1' || ($_ENV['VERCEL'] ?? '') === '1';
+        $timeout = Env::int('DB_TIMEOUT', $isVercel ? 2 : 5);
+
         return new PDO($dsn, $user, $pass, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
-            PDO::ATTR_TIMEOUT => 5,
+            PDO::ATTR_TIMEOUT => max(1, $timeout),
         ]);
     }
 
@@ -42,15 +46,27 @@ final class Database
         if (self::$pdo instanceof PDO) {
             return self::$pdo;
         }
+        if (self::$connectionFailed) {
+            return null;
+        }
         try {
             self::$pdo = self::connect();
+            self::$connectionFailed = false;
             self::$lastError = null;
             return self::$pdo;
         } catch (PDOException $e) {
+            self::$connectionFailed = true;
             self::$lastError = $e->getMessage();
             error_log('[DB Connection Error] ' . $e->getMessage());
             return null;
         }
+    }
+
+    public static function resetConnection(): void
+    {
+        self::$pdo = null;
+        self::$connectionFailed = false;
+        self::$lastError = null;
     }
 
     public static function isAvailable(): bool

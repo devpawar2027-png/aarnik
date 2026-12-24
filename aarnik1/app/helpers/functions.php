@@ -9,16 +9,32 @@ function e(mixed $value): string
     return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function is_vercel_env(): bool
+{
+    $host = strtolower((string) ($_SERVER['HTTP_HOST'] ?? ''));
+    return getenv('VERCEL') === '1'
+        || ($_ENV['VERCEL'] ?? '') === '1'
+        || getenv('VERCEL_ENV') !== false
+        || str_ends_with($host, '.vercel.app');
+}
+
 function base_url(): string
 {
     $configured = trim((string) Env::get('APP_URL', ''));
-    // Auto-detect base path dynamically so both /aarnik and /aarnik1 work seamlessly
     $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
     $dir = rtrim(dirname($scriptName), '/');
     if (str_ends_with($dir, '/public')) {
         $dir = substr($dir, 0, -strlen('/public'));
     }
-    $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+    if ($dir === '/api' || str_ends_with($dir, '/api')) {
+        $dir = substr($dir, 0, -strlen('/api'));
+    }
+    if (is_vercel_env()) {
+        $dir = '';
+    }
+    $forwardedProto = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $forwardedProto === 'https';
+    $scheme = $isHttps ? 'https' : 'http';
     $host = $_SERVER['HTTP_HOST'] ?? '';
     if ($host !== '') {
         return $scheme . '://' . $host . $dir;
@@ -33,23 +49,13 @@ function url(string $path = ''): string
     return $path === '' ? $base . '/' : $base . '/' . $path;
 }
 
-
 function asset(string $path): string
 {
-    $host = $_SERVER['HTTP_HOST'] ?? '';
-
-    if (
-        getenv('VERCEL') === '1' ||
-        str_ends_with($host, '.vercel.app')
-    ) {
+    if (is_vercel_env()) {
         return '/assets/' . ltrim($path, '/');
     }
-
     return base_url() . '/public/assets/' . ltrim($path, '/');
 }
-
-
-
 
 function upload_url(?string $path): ?string
 {
@@ -60,6 +66,9 @@ function upload_url(?string $path): ?string
         return $path;
     }
     if (str_starts_with($path, 'uploads/')) {
+        if (is_vercel_env()) {
+            return '/' . ltrim($path, '/');
+        }
         return base_url() . '/public/' . ltrim($path, '/');
     }
     return base_url() . '/' . ltrim($path, '/');
@@ -78,6 +87,9 @@ function current_path(): string
     if (str_ends_with($baseDir, '/public')) {
         $baseDir = substr($baseDir, 0, -strlen('/public'));
     }
+    if ($baseDir === '/api' || str_ends_with($baseDir, '/api')) {
+        $baseDir = substr($baseDir, 0, -strlen('/api'));
+    }
     if ($baseDir !== '' && str_starts_with($uri, $baseDir)) {
         $uri = substr($uri, strlen($baseDir));
     }
@@ -85,6 +97,11 @@ function current_path(): string
         $uri = substr($uri, strlen('/public'));
     } elseif ($uri === '/public') {
         $uri = '/';
+    }
+    if ($uri === '/api/index.php') {
+        $uri = '/';
+    } elseif (str_starts_with($uri, '/api/')) {
+        $uri = substr($uri, strlen('/api'));
     }
     $normalized = '/' . trim($uri, '/');
     return $normalized === '' ? '/' : $normalized;
