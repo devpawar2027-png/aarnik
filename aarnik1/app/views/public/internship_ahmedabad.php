@@ -124,7 +124,7 @@ $trendingList = array_slice($internships, 0, 8);
 
 <!-- 4. Live Program Stats Strip -->
 <section class="py-3">
-  <div class="container" style="max-width: 900px;">
+  <div class="container">
     <div class="bg-white border rounded-3 shadow-sm p-3">
       <div class="row g-3 text-center">
         <div class="col-6 col-md-3 border-end"><div class="fw-extrabold fs-4" style="color:var(--brand-red);"><?= count($internships) ?></div><div class="small fw-bold text-muted" style="font-size:.68rem;">INTERNSHIP PROGRAMS</div></div>
@@ -138,7 +138,7 @@ $trendingList = array_slice($internships, 0, 8);
 
 <!-- 5. Internship Types Available (3x2 Grid) -->
 <section class="section-pad">
-  <div class="container" style="max-width: 1060px;">
+  <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">CHOOSE YOUR PROGRAM</span>
       <h2 class="section-title mb-1">Internship Types Available in 2026</h2>
@@ -166,7 +166,7 @@ $trendingList = array_slice($internships, 0, 8);
 
 <!-- 6. 16 Technologies Grid (4x4 Compact Pills with Official SVG Icons) -->
 <section class="section-pad section-light">
-  <div class="container" style="max-width: 1060px;">
+  <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">ALL PROGRAMS</span>
       <h2 class="section-title mb-1">16 Technologies — Choose What You Want to Learn</h2>
@@ -190,7 +190,7 @@ $trendingList = array_slice($internships, 0, 8);
 
 <!-- 7. Internships Key Points (4x2 Grid) -->
 <section class="section-pad">
-  <div class="container" style="max-width: 1060px;">
+  <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">AARNIK TECHNOLOGY</span>
       <h2 class="section-title mb-1">Internships Key Points</h2>
@@ -215,7 +215,7 @@ $trendingList = array_slice($internships, 0, 8);
 <!-- 8. Trending Internships (4x2 Grid with Studio Banners) -->
 <?php if (!empty($trendingList)): ?>
 <section class="section-pad section-light">
-  <div class="container" style="max-width: 1120px;">
+  <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">AARNIK TECHNOLOGY</span>
       <h2 class="section-title mb-1">Trending Internship</h2>
@@ -278,7 +278,7 @@ $trendingList = array_slice($internships, 0, 8);
 
 <!-- 10. 2-Column Frequently Asked Questions -->
 <section class="section-pad section-light">
-  <div class="container" style="max-width: 1020px;">
+  <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">GOT QUESTIONS?</span>
       <h2 class="section-title mb-1">Frequently Asked Questions</h2>
@@ -323,7 +323,7 @@ $trendingList = array_slice($internships, 0, 8);
 
 <!-- 11. Speak With Our Career Advisors (Split Dark Info Card + Form) -->
 <section class="section-pad">
-  <div class="container" style="max-width: 1020px;">
+  <div class="container">
     <div class="row g-4 align-items-stretch">
       <div class="col-lg-5">
         <div class="home-contact-dark h-100 d-flex flex-column">

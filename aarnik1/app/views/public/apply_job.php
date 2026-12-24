@@ -39,7 +39,7 @@
 
 <!-- Complete 3-Section Job Application Form -->
 <section class="section-pad pt-4">
-  <div class="container" style="max-width: 920px;">
+  <div class="container">
     <div class="form-card">
       <form method="POST" action="<?= e(url('forms/job-apply')) ?>" enctype="multipart/form-data" data-ajax-form id="jobApplyForm">
         <?= Csrf::field() ?>

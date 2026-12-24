@@ -347,7 +347,7 @@ $homeTabs = [
 
 <!-- 8. WHY AARNIK TECHNOLOGY — Interactive 4-Tab Section -->
 <section class="section-pad">
-  <div class="container" style="max-width: 980px;">
+  <div class="container">
     <div class="text-center mb-4">
       <span class="section-eyebrow">WHY AARNIK TECHNOLOGY</span>
       <h2 class="section-title mb-4">Proven Delivery With Modern Engineering</h2>
@@ -477,7 +477,7 @@ $homeTabs = [
 
 <!-- 11. GET IN TOUCH — Split Dark Info Card + White Contact Form (Exact Match) -->
 <section class="section-pad section-light">
-  <div class="container" style="max-width: 1020px;">
+  <div class="container">
     <div class="row g-4 align-items-stretch">
       <div class="col-lg-5">
         <div class="home-contact-dark h-100 d-flex flex-column">

@@ -19,7 +19,7 @@ $catLabelMap = [
 
 <!-- Category Filter Pills + 3x3 Paginated Service Grid -->
 <section class="section-pad">
-  <div class="container" style="max-width: 1120px;">
+  <div class="container">
     <!-- Centered Pill Filters: ALL | WEB | MOBILE | MARKETING -->
     <div class="srv-filter-bar d-flex justify-content-center flex-wrap gap-2 mb-5">
       <button type="button" class="srv-pill-btn active" data-srv-filter="all">ALL</button>

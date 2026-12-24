@@ -5,7 +5,7 @@
   </div>
 </section>
 <section class="section-pad">
-  <div class="container" style="max-width: 900px;">
+  <div class="container">
     <?php if (!empty($faqs)): ?>
       <div class="accordion" id="faqAccordion">
         <?php foreach ($faqs as $idx => $faq): ?>

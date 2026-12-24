@@ -10,7 +10,7 @@
 </section>
 
 <section class="section-pad">
-  <div class="container" style="max-width: 1120px;">
+  <div class="container">
     <div class="row g-4" id="intListGrid">
       <?php
       $intBanners = ['ai-ml-development.jpg', 'python-development.jpg', 'mern-stack-development.jpg', 'react-js-development.jpg', 'laravel-development.jpg', 'node-js-development.jpg', 'android-app-development.jpg', 'cross-platform-app-development.jpg', 'custom-development.jpg'];
