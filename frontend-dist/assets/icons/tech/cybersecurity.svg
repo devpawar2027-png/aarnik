@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cybersecurity">
+  <path fill="#2C4E84" d="M32 6 52 14v16c0 14-8.5 23.5-20 28-11.5-4.5-20-14-20-28V14L32 6z"/>
+  <path fill="none" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" d="M23 32l6 6 12-13"/>
+  <circle cx="32" cy="14" r="2.5" fill="#ED3237"/>
+</svg>

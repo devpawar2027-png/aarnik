@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Maintenance Development | Aarnik Technology</title>
+  <meta name="description" content="Ongoing website maintenance, security updates, and performance support services.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="/services/website-maintenance-development">
+  <meta property="og:title" content="Website Maintenance Development | Aarnik Technology">
+  <meta property="og:description" content="Ongoing website maintenance, security updates, and performance support services.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/services/website-maintenance-development">
+  <meta property="og:image" content="/public/assets/branding/aarnik-logo.png">
+  <link rel="icon" type="image/png" href="/public/assets/branding/aarnik-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="/public/assets/css/site.css?v=3.5" rel="stylesheet">
+  <style>:root { --brand-blue: #2C4E84; --brand-red: #ED3237; }</style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Aarnik Technology","url":"https://www.aarniktechnology.com/","logo":"/public/assets/branding/aarnik-logo.png","email":"info@aarniktechnology.com","telephone":"+919586248516","address":{"@type":"PostalAddress","streetAddress":"K8 Shree Krishna Center, Navrangpura, Ahmedabad, Gujarat 380009","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380009","addressCountry":"IN"},"sameAs":["https://www.instagram.com/aarniktechnology","https://www.facebook.com/aarniktechnology","https://www.linkedin.com/company/aarnik-technology","https://twitter.com/aarniktech"]}</script>
+</head>
+<body>
+
+<!-- Header: Dark Navy Top Bar (#0C1628) + Compact White Main Navigation -->
+<header class="site-header">
+  <!-- Section A: Dark Navy Top Bar (~36px) -->
+  <div class="aarnik-topbar d-none d-lg-block">
+    <div class="container-fluid px-xl-5 d-flex justify-content-between align-items-center gap-3 h-100">
+      <div class="topbar-left d-flex align-items-center gap-3 min-w-0">
+        <a href="tel:+919586248516" class="topbar-item text-nowrap">
+          <i class="bi bi-telephone topbar-ico-red"></i>
+          <span>+91 9586248516</span>
+        </a>
+        <a href="mailto:info@aarniktechnology.com" class="topbar-item text-nowrap">
+          <i class="bi bi-envelope topbar-ico-red"></i>
+          <span>info@aarniktechnology.com</span>
+        </a>
+                          <a href="https://www.google.com/maps/search/?api=1&amp;query=K8+Shree+Krishna+Center+Navrangpura+Ahmedabad+Gujarat+380009" target="_blank" rel="noopener noreferrer" class="topbar-item topbar-address" title="K8 Shree Krishna Center, Navrangpura, Ahmedabad, Gujarat 380009">
+            <i class="bi bi-geo-alt topbar-ico-blue"></i>
+            <span class="text-truncate">K8 Shree Krishna Center, Navrangpura, Ahmedabad, Gujarat 380009</span>
+          </a>
+              </div>
+
+      <div class="topbar-right d-flex align-items-center gap-2 flex-shrink-0">
+                  <a href="https://www.linkedin.com/company/aarnik-technology" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="LinkedIn" title="LinkedIn">
+            <i class="bi bi-linkedin"></i>
+          </a>
+                  <a href="https://twitter.com/aarniktech" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Twitter / X" title="Twitter / X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+                  <a href="https://www.facebook.com/aarniktechnology" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Facebook" title="Facebook">
+            <i class="bi bi-facebook"></i>
+          </a>
+                  <a href="https://www.instagram.com/aarniktechnology" target="_blank" rel="noopener noreferrer" class="topbar-social" aria-label="Instagram" title="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+                <span class="topbar-sep" aria-hidden="true"></span>
+        <a href="/contact?type=quote" class="topbar-quote-link text-nowrap">
+          Get Free Quote <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section B: White Main Navigation (~74px) -->
+  <nav class="navbar navbar-expand-xl site-navbar position-relative" aria-label="Main navigation">
+    <div class="container-fluid px-xl-5">
+      <a class="navbar-brand py-1 me-xl-4" href="/" aria-label="Aarnik Technology Home">
+        <img src="/public/assets/branding/aarnik-logo.png" alt="Aarnik Technology Logo" class="aarnik-logo-img">
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto align-items-xl-center gap-xl-1">
+          <li class="nav-item">
+            <a class="nav-link " href="/">HOME</a>
+          </li>
+
+          <!-- COMPANY Dropdown (Exact 10 items) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link " href="/about" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              COMPANY <i class="bi bi-chevron-down nav-caret"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/about">About Us</a></li>
+              <li><a class="dropdown-item" href="/ceo">CEO</a></li>
+              <li><a class="dropdown-item" href="/infrastructure">Infrastructure</a></li>
+              <li><a class="dropdown-item" href="/engagement-model">Engagement Model</a></li>
+              <li><a class="dropdown-item" href="/our-clients">Our Clients</a></li>
+              <li><a class="dropdown-item" href="/tool-technologies">Tools &amp; Technology</a></li>
+              <li><a class="dropdown-item" href="/testimonials">Testimonials</a></li>
+              <li><a class="dropdown-item" href="/team">Team</a></li>
+              <li><a class="dropdown-item" href="/life-at-aarnik-technology">Life @ Aarnik</a></li>
+              <li><a class="dropdown-item" href="/our-apps">Our App</a></li>
+            </ul>
+          </li>
+
+          <!-- SERVICES Compact 3-Column Balanced Mega Menu (Click SERVICES -> /service-list; Hover/Arrow -> Mega Menu) -->
+          <li class="nav-item dropdown dropdown-mega">
+            <div class="nav-link-split">
+              <a class="nav-link active" href="/service-list">SERVICES</a>
+              <button type="button" class="nav-caret-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Toggle Services Menu">
+                <i class="bi bi-chevron-down nav-caret"></i>
+              </button>
+            </div>
+                        <div class="dropdown-menu dropdown-menu-mega">
+              <div class="mega-inner">
+                <div class="mega-grid">
+                  <!-- Column 1: WEB -->
+                  <div class="mega-col">
+                    <div class="mega-col-title">WEB</div>
+                    <div class="mega-list">
+                                              <a class="mega-service-link" href="/services/node-js-development">
+                          <img src="/public/assets/icons/tech/nodejs.svg" alt="Node.js Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Node JS Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/angular-js-development">
+                          <img src="/public/assets/icons/tech/angular.svg" alt="AngularJS Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Angular JS Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/react-js-development">
+                          <img src="/public/assets/icons/tech/react.svg" alt="React.js Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>React JS Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/laravel-development">
+                          <img src="/public/assets/icons/tech/laravel.svg" alt="Laravel Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Laravel Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/python-development">
+                          <img src="/public/assets/icons/tech/python.svg" alt="Python Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Python Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/custom-development">
+                          <img src="/public/assets/icons/tech/custom-dev.svg" alt="Custom Software Development Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Custom Development</span>
+                        </a>
+                                          </div>
+                  </div>
+
+                  <!-- Column 2: WEB Continued -->
+                  <div class="mega-col">
+                    <div class="mega-col-title mega-col-title-cont">WEB</div>
+                    <div class="mega-list">
+                                              <a class="mega-service-link" href="/services/ai-ml-development">
+                          <img src="/public/assets/icons/tech/ai-ml.svg" alt="AI &amp; ML Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>AI ML Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/website-maintenance-development">
+                          <img src="/public/assets/icons/tech/maintenance.svg" alt="Website Maintenance Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Website Maintenance Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/ecommerce-development">
+                          <img src="/public/assets/icons/tech/ecommerce.svg" alt="Ecommerce Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Ecommerce Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/mern-stack-development">
+                          <img src="/public/assets/icons/tech/mern.svg" alt="MERN Stack Logos" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>MERN Stack Development</span>
+                        </a>
+                                              <a class="mega-service-link" href="/services/cross-platform-app-development">
+                          <img src="/public/assets/icons/tech/cross-platform.svg" alt="Cross Platform App Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                          <span>Cross Platform App Development</span>
+                        </a>
+                                          </div>
+                  </div>
+
+                  <!-- Column 3: MOBILE & MARKETING -->
+                  <div class="mega-col">
+                                          <div class="mega-col-title">MOBILE</div>
+                      <div class="mega-list mb-3">
+                                                  <a class="mega-service-link" href="/services/flutter-app-development">
+                            <img src="/public/assets/icons/tech/flutter.svg" alt="Flutter Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                            <span>Flutter App Development</span>
+                          </a>
+                                                  <a class="mega-service-link" href="/services/android-app-development">
+                            <img src="/public/assets/icons/tech/android.svg" alt="Android Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                            <span>Android App Development</span>
+                          </a>
+                                                  <a class="mega-service-link" href="/services/ios-app-development">
+                            <img src="/public/assets/icons/tech/ios.svg" alt="Apple iOS Logo" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                            <span>iOS App Development</span>
+                          </a>
+                                              </div>
+                    
+                                          <div class="mega-col-title">MARKETING</div>
+                      <div class="mega-list">
+                                                  <a class="mega-service-link" href="/services/seo-services">
+                            <img src="/public/assets/icons/tech/seo.svg" alt="SEO Services Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                            <span>SEO Services</span>
+                          </a>
+                                                  <a class="mega-service-link" href="/services/social-media-marketing">
+                            <img src="/public/assets/icons/tech/social-media.svg" alt="Social Media Marketing Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                            <span>Social Media Marketing</span>
+                          </a>
+                                                  <a class="mega-service-link" href="/services/digital-marketing-services">
+                            <img src="/public/assets/icons/tech/digital-marketing.svg" alt="Digital Marketing Icon" width="22" height="22" class="tech-svg-icon" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;flex-shrink:0;">                            <span>Digital Marketing Services</span>
+                          </a>
+                                              </div>
+                                      </div>
+                </div>
+
+                <div class="mega-compact-action">
+                  <a href="/service-list" class="mega-view-all-link">View All Services <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link " href="/products-list">PRODUCTS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link " href="/portfolio-list">PORTFOLIO</a>
+          </li>
+
+          <!-- CAREER Dropdown (Exact 4 items) -->
+          <li class="nav-item dropdown">
+            <a class="nav-link " href="/hiring" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              CAREER <i class="bi bi-chevron-down nav-caret"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="/hiring">Hiring</a></li>
+              <li><a class="dropdown-item" href="/apply-for-job">Apply For Job</a></li>
+              <li><a class="dropdown-item" href="/internship">Internship</a></li>
+              <li><a class="dropdown-item" href="/apply-for-internship">Apply For Internship</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link " href="/blogs">BLOGS</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link " href="/contact">CONTACT</a>
+          </li>
+        </ul>
+
+        <!-- Right Dual CTA Buttons: Red Internship -> /internship-in-ahmedabad | Navy Training -> /training-in-ahmedabad -->
+        <div class="d-flex flex-column flex-xl-row gap-2 ms-xl-2 mt-3 mt-xl-0">
+          <a href="/internship-in-ahmedabad" class="nav-cta-btn nav-cta-internship">Internship</a>
+          <a href="/training-in-ahmedabad" class="nav-cta-btn nav-cta-training">Training</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main>
+  
+<!-- 1. Page Banner & Pill Breadcrumb -->
+<section class="page-hero">
+  <div class="container">
+    <h1>Website Maintenance Development</h1>
+    <div class="breadcrumb-pill">
+      <a href="/">Home</a>
+      <span class="breadcrumb-dot"></span>
+      <a href="/service-list">Services</a>
+      <span class="breadcrumb-dot"></span>
+      <span>Website Maintenance Development</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Service Overview Card -->
+<section class="section-pad pb-3">
+  <div class="container detail-container">
+    <div class="detail-panel">
+      <div class="row g-4 align-items-center">
+        <div class="col-12">
+          <span class="detail-eyebrow-pill mb-2">SERVICE OVERVIEW</span>
+          <h2 class="h4 fw-bold text-dark mb-3">Website Maintenance Development</h2>
+          <p class="small text-muted mb-3" style="line-height:1.7;">
+            Keep your website fast, secure, and up-to-date with structured maintenance plans covering bug fixes, backups, monitoring, and incremental enhancements.          </p>
+                      <div class="small text-muted mb-0" style="line-height:1.7;">
+              <p>A launched website requires consistent care to remain secure and reliable. We provide dependable technical stewardship including dependency updates, uptime checks, database optimization, and content updates.</p>            </div>
+                                <div class="d-flex flex-wrap gap-2 mt-3">
+                              <span class="badge bg-light text-dark border px-3 py-2 fw-semibold">PHP / MySQL</span>
+                              <span class="badge bg-light text-dark border px-3 py-2 fw-semibold">Linux / Apache</span>
+                              <span class="badge bg-light text-dark border px-3 py-2 fw-semibold">SSL / Security Headers</span>
+                              <span class="badge bg-light text-dark border px-3 py-2 fw-semibold">Git</span>
+                          </div>
+                  </div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 4-Icon Capability Strip -->
+<section class="py-3">
+  <div class="container detail-container">
+    <div class="detail-cap-strip">
+      <div class="row g-3 justify-content-center">
+        <div class="col-6 col-md-3">
+          <div class="detail-cap-item">
+            <div class="detail-cap-icon"><i class="bi bi-window-sidebar"></i></div>
+            <div class="detail-cap-title">Clean &amp; Modern<br>Design</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="detail-cap-item">
+            <div class="detail-cap-icon"><i class="bi bi-code-square"></i></div>
+            <div class="detail-cap-title">Useful<br>Shortcodes</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="detail-cap-item">
+            <div class="detail-cap-icon"><i class="bi bi-grid-1x2"></i></div>
+            <div class="detail-cap-title">Multipurpose<br>Concept</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="detail-cap-item">
+            <div class="detail-cap-icon"><i class="bi bi-phone"></i></div>
+            <div class="detail-cap-title">Responsive<br>Layout</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Split 2-Column Cards: Features vs Our Services -->
+<section class="py-3">
+  <div class="container detail-container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6">
+        <div class="detail-panel detail-panel-red h-100">
+          <h2 class="h6 fw-bold text-dark mb-2">Website Maintenance Development Features</h2>
+          <p class="small text-muted mb-3">Key capabilities that make Website Maintenance Development dependable for modern digital products:</p>
+          <ul class="detail-check-list">
+                          <li><i class="bi bi-check-circle"></i><span>Security Patching — Regular CMS, framework, and dependency updates.</span></li>
+                          <li><i class="bi bi-check-circle"></i><span>Backup &amp; Recovery — Scheduled backups and verified rollback procedures.</span></li>
+                      </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="detail-panel detail-panel-navy h-100">
+          <h2 class="h6 fw-bold text-dark mb-2">Our Website Maintenance Development Solutions</h2>
+          <p class="small text-muted mb-3">We offer a focused range of solutions under Website Maintenance Development:</p>
+          <ul class="detail-check-list">
+                          <li><i class="bi bi-check-circle"></i><span>Health &amp; Security Audit</span></li>
+                          <li><i class="bi bi-check-circle"></i><span>Backup &amp; Staging Setup</span></li>
+                          <li><i class="bi bi-check-circle"></i><span>Scheduled Maintenance</span></li>
+                          <li><i class="bi bi-check-circle"></i><span>Performance Tuning</span></li>
+                          <li><i class="bi bi-check-circle"></i><span>Monthly Reporting</span></li>
+                      </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. How {Service} Will Help You Grow Your Business? -->
+<section class="py-3">
+  <div class="container detail-container">
+    <div class="detail-panel">
+      <h2 class="h6 fw-bold text-dark mb-2">How Website Maintenance Development will help you grow your business?</h2>
+      <p class="small text-muted mb-3">At Aarnik Technology, we build practical, goal-driven Website Maintenance Development solutions designed to support measurable business outcomes:</p>
+      <ul class="detail-check-list">
+                  <li><i class="bi bi-check-circle"></i><span>Reduced downtime risk</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Timely security patching</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Improved page load speed</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Dedicated support workflow</span></li>
+              </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Why Choose Us for {Service}? -->
+<section class="py-3 pb-4">
+  <div class="container detail-container">
+    <div class="detail-panel">
+      <h2 class="h6 fw-bold text-dark mb-2">Why Choose us for Website Maintenance Development?</h2>
+      <p class="small text-muted mb-3">Aarnik Technology delivers reliable, scalable, and user-focused solutions aligned to your project requirements.</p>
+      <ul class="detail-check-list">
+                  <li><i class="bi bi-check-circle"></i><span>We understand current industry standards and deliver practical, maintainable Website Maintenance Development solutions.</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>We follow structured development, version control, and QA practices for dependable delivery.</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>Our engineers prioritize clean UX, security, and clear milestone communication.</span></li>
+                  <li><i class="bi bi-check-circle"></i><span>We tailor every Website Maintenance Development engagement to your specific business goals and timeline.</span></li>
+              </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Industry Serve Colorful 7x2 Grid -->
+<section class="section-pad">
+  <div class="container detail-container">
+    <div class="text-center mb-4">
+      <span class="section-eyebrow">AARNIK TECHNOLOGY</span>
+      <h2 class="section-title mb-0">Industry Serve</h2>
+    </div>
+    <div class="home-industry-card">
+      <div class="row g-3 row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-7 justify-content-center">
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #2C4E84;">
+              <i class="bi bi-rocket-takeoff"></i>
+            </div>
+            <div class="home-ind-label">Startups</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #6F42C1;">
+              <i class="bi bi-book"></i>
+            </div>
+            <div class="home-ind-label">Education</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #0D6EFD;">
+              <i class="bi bi-compass"></i>
+            </div>
+            <div class="home-ind-label">Tourism</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #ED3237;">
+              <i class="bi bi-heart-pulse"></i>
+            </div>
+            <div class="home-ind-label">Healthcare</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #0DCAF0;">
+              <i class="bi bi-shop"></i>
+            </div>
+            <div class="home-ind-label">Retail Industry</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #20C997;">
+              <i class="bi bi-bag-check"></i>
+            </div>
+            <div class="home-ind-label">Garment Industry</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #6610F2;">
+              <i class="bi bi-stars"></i>
+            </div>
+            <div class="home-ind-label">Lifestyle</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #94A30D;">
+              <i class="bi bi-cup-hot"></i>
+            </div>
+            <div class="home-ind-label">Food &amp; Beverages</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #FD7E14;">
+              <i class="bi bi-cart3"></i>
+            </div>
+            <div class="home-ind-label">E-Commerce</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #FF5722;">
+              <i class="bi bi-houses"></i>
+            </div>
+            <div class="home-ind-label">Real Estate</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #795548;">
+              <i class="bi bi-trophy"></i>
+            </div>
+            <div class="home-ind-label">Sports</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #0F172A;">
+              <i class="bi bi-car-front"></i>
+            </div>
+            <div class="home-ind-label">Car Dealer</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #D63384;">
+              <i class="bi bi-camera-reels"></i>
+            </div>
+            <div class="home-ind-label">Media &amp; Entertainment</div>
+          </div>
+                  <div class="col text-center">
+            <div class="home-ind-tile" style="background: #4A1D1F;">
+              <i class="bi bi-people"></i>
+            </div>
+            <div class="home-ind-label">Community</div>
+          </div>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Frequently Asked Questions (2-Column Accordion + Help Bar) -->
+<section class="section-pad section-light">
+  <div class="container detail-container">
+    <div class="text-center mb-4">
+      <span class="section-eyebrow">GOT QUESTIONS?</span>
+      <h2 class="section-title mb-1">Frequently Asked Questions</h2>
+      <p class="small text-muted mb-0">Everything you need to know about our Website Maintenance Development services and process.</p>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="accordion detail-faq-accordion" id="srvFaqLeft">
+                      <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button " type="button" data-bs-toggle="collapse" data-bs-target="#srvfl0">
+                  What is included in your Website Maintenance Development?                </button>
+              </h3>
+              <div id="srvfl0" class="accordion-collapse collapse show" data-bs-parent="#srvFaqLeft">
+                <div class="accordion-body">Our Website Maintenance Development engagement covers discovery, planning, architecture, implementation, quality testing, deployment support, and optional ongoing maintenance tailored to your scope.</div>
+              </div>
+            </div>
+                      <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#srvfl1">
+                  Can you integrate Website Maintenance Development with our existing systems?                </button>
+              </h3>
+              <div id="srvfl1" class="accordion-collapse collapse " data-bs-parent="#srvFaqLeft">
+                <div class="accordion-body">Yes. We design clean APIs and database integrations so new solutions work smoothly with your existing websites, mobile apps, or internal tools.</div>
+              </div>
+            </div>
+                  </div>
+      </div>
+      <div class="col-md-6">
+        <div class="accordion detail-faq-accordion" id="srvFaqRight">
+                      <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#srvfr0">
+                  How long does a typical Website Maintenance Development project take?                </button>
+              </h3>
+              <div id="srvfr0" class="accordion-collapse collapse" data-bs-parent="#srvFaqRight">
+                <div class="accordion-body">Timelines depend on feature complexity, integrations, and approvals. After reviewing your requirements, we share a clear milestone schedule before starting development.</div>
+              </div>
+            </div>
+                      <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#srvfr1">
+                  Do you provide ongoing support after launch?                </button>
+              </h3>
+              <div id="srvfr1" class="accordion-collapse collapse" data-bs-parent="#srvFaqRight">
+                <div class="accordion-body">Yes. We offer maintenance, updates, monitoring, bug fixes, and feature enhancements to keep your platform reliable after deployment.</div>
+              </div>
+            </div>
+                  </div>
+      </div>
+    </div>
+
+    <div class="bg-white border rounded-3 shadow-sm p-3 mt-4 d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="icon-box mb-0 rounded-circle" style="width:42px;height:42px;font-size:1.1rem;background:var(--brand-red-light);color:var(--brand-red);">
+          <i class="bi bi-headset"></i>
+        </div>
+        <div>
+          <div class="fw-bold small">Have more questions about our Website Maintenance Development services?</div>
+          <small class="text-muted">Speak directly with our technical team to discuss your requirements and timeline.</small>
+        </div>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="tel:+919586248516" class="btn btn-sm btn-outline-dark rounded-pill px-3"><i class="bi bi-telephone me-1"></i>+91 9586248516</a>
+                  <a href="https://wa.me/919586248516?text=Hello%20Aarnik%20Technology%2C%20I%20would%20like%20to%20enquire%20about%20Website%20Maintenance%20Development." target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-success rounded-pill px-3"><i class="bi bi-whatsapp me-1"></i>WhatsApp Us</a>
+              </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Get In Touch + Service Inquiry Form -->
+<section class="section-pad" id="enquire">
+  <div class="container detail-container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-5">
+        <div class="home-contact-dark h-100 d-flex flex-column">
+          <span class="home-dark-eyebrow align-self-start mb-3">GET IN TOUCH</span>
+          <h2 class="h3 text-white fw-bold mb-4">Feel free to get in touch with experts</h2>
+          <div class="home-contact-item mb-3">
+            <small class="d-block text-white-50">CALL DIRECTLY</small>
+            <a href="tel:+919586248516" class="text-white fw-bold">+91 9586248516</a>
+          </div>
+          <div class="home-contact-item mb-3">
+            <small class="d-block text-white-50">EMAIL US</small>
+            <a href="mailto:info@aarniktechnology.com" class="text-white fw-bold">info@aarniktechnology.com</a>
+          </div>
+          <div class="home-contact-item mb-4">
+            <small class="d-block text-white-50">OUR ADDRESS</small>
+            <div class="text-white small fw-semibold">K8 Shree Krishna Center, Navrangpura, Ahmedabad, Gujarat 380009</div>
+          </div>
+                  </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="form-card h-100">
+          <h3 class="h5 fw-bold mb-1"><i class="bi bi-send text-danger me-2"></i>Send Us An Inquiry</h3>
+          <p class="small text-muted mb-3">Inquire about <strong>Website Maintenance Development</strong> and our team will get back to you promptly.</p>
+          <form method="POST" action="/forms/service-enquiry" data-static-form>
+            <input type="hidden" name="_csrf" value="ce6a42e3951e665caef759cba365b367725491bfab79c41f1b50807374284216">            <input type="text" name="website_url_hp" class="d-none" tabindex="-1" autocomplete="off">
+            <input type="hidden" name="service_id" value="8">
+            <input type="hidden" name="service_name" value="Website Maintenance Development">
+            <div class="form-feedback"></div>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Your Name *</label>
+                <input type="text" name="full_name" class="form-control" placeholder="Your name here" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label small fw-semibold">Your Email *</label>
+                <input type="email" name="email" class="form-control" placeholder="Your email here" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Your Contact Number *</label>
+                <input type="text" name="phone" class="form-control" placeholder="Your mobile number here" required>
+              </div>
+              <div class="col-12">
+                <label class="form-label small fw-semibold">Message *</label>
+                <textarea name="message" class="form-control" rows="4" placeholder="Tell us a few words about your project or requirement..." required></textarea>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-brand-red w-100 py-2">Send Message <span class="ms-1">&rarr;</span></button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Related Services (when available) -->
+<section class="section-pad section-light pt-4">
+  <div class="container detail-container">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+      <h2 class="h5 fw-bold mb-0">Related Services</h2>
+      <a href="/service-list" class="small fw-bold text-danger">View All Services &rarr;</a>
+    </div>
+    <div class="row g-3">
+              <div class="col-sm-6 col-lg-3">
+          <a href="/services/node-js-development" class="corp-card p-3 text-decoration-none h-100">
+            <div class="mb-2"><img src="/public/assets/icons/tech/nodejs.svg" alt="Node JS Development" width="32" height="32" class="tech-svg-icon" loading="lazy" decoding="async" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;"></div>
+            <div class="fw-bold small text-dark mb-1">Node JS Development</div>
+            <div class="small text-muted flex-grow-1">Fast, event-driven backend APIs, microservices, and real-time web app...</div>
+          </a>
+        </div>
+              <div class="col-sm-6 col-lg-3">
+          <a href="/services/angular-js-development" class="corp-card p-3 text-decoration-none h-100">
+            <div class="mb-2"><img src="/public/assets/icons/tech/angular.svg" alt="Angular JS Development" width="32" height="32" class="tech-svg-icon" loading="lazy" decoding="async" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;"></div>
+            <div class="fw-bold small text-dark mb-1">Angular JS Development</div>
+            <div class="small text-muted flex-grow-1">Structured, enterprise-ready single-page web applications powered by ...</div>
+          </a>
+        </div>
+              <div class="col-sm-6 col-lg-3">
+          <a href="/services/react-js-development" class="corp-card p-3 text-decoration-none h-100">
+            <div class="mb-2"><img src="/public/assets/icons/tech/react.svg" alt="React JS Development" width="32" height="32" class="tech-svg-icon" loading="lazy" decoding="async" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;"></div>
+            <div class="fw-bold small text-dark mb-1">React JS Development</div>
+            <div class="small text-muted flex-grow-1">Interactive, responsive, and high-performance user interfaces built w...</div>
+          </a>
+        </div>
+              <div class="col-sm-6 col-lg-3">
+          <a href="/services/laravel-development" class="corp-card p-3 text-decoration-none h-100">
+            <div class="mb-2"><img src="/public/assets/icons/tech/laravel.svg" alt="Laravel Development" width="32" height="32" class="tech-svg-icon" loading="lazy" decoding="async" style="width:32px;height:32px;object-fit:contain;flex-shrink:0;"></div>
+            <div class="fw-bold small text-dark mb-1">Laravel Development</div>
+            <div class="small text-muted flex-grow-1">Secure, elegant, and scalable PHP web applications and CMS platforms ...</div>
+          </a>
+        </div>
+          </div>
+  </div>
+</section>
+</main>
+
+<!-- Global Footer (matched to Next.js Footer.tsx) -->
+<footer class="site-footer mt-5" style="background:#0B1528;">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <a href="/" class="d-inline-block mb-3">
+          <img src="/public/assets/branding/aarnik-logo.png" alt="Aarnik Technology Logo" class="aarnik-logo-footer">
+        </a>
+        <p class="mb-3 small">Aarnik Technology builds scalable web applications, mobile experiences, and data-driven marketing systems while mentoring emerging IT talent through structured industrial training.</p>
+        <ul class="list-unstyled footer-links small mb-3">
+          <li class="d-flex align-items-center gap-2"><i class="bi bi-telephone text-danger"></i><a href="tel:+919586248516">+91 9586248516</a></li>
+          <li class="d-flex align-items-center gap-2"><i class="bi bi-envelope text-danger"></i><a href="mailto:info@aarniktechnology.com">info@aarniktechnology.com</a></li>
+          <li class="d-flex align-items-start gap-2"><i class="bi bi-geo-alt text-primary mt-1"></i><span>K8 Shree Krishna Center, Navrangpura, Ahmedabad, Gujarat 380009</span></li>
+        </ul>
+        <div class="d-flex flex-wrap gap-2">
+                      <a href="https://www.linkedin.com/company/aarnik-technology" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+               class="btn btn-sm text-white d-inline-flex align-items-center justify-content-center"
+               style="background:#0A66C2;width:34px;height:34px;border-radius:8px;border:none;">
+              <i class="bi bi-linkedin"></i>
+            </a>
+                      <a href="https://twitter.com/aarniktech" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"
+               class="btn btn-sm text-white d-inline-flex align-items-center justify-content-center"
+               style="background:#111111;width:34px;height:34px;border-radius:8px;border:none;">
+              <i class="bi bi-twitter-x"></i>
+            </a>
+                      <a href="https://www.facebook.com/aarniktechnology" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+               class="btn btn-sm text-white d-inline-flex align-items-center justify-content-center"
+               style="background:#1877F2;width:34px;height:34px;border-radius:8px;border:none;">
+              <i class="bi bi-facebook"></i>
+            </a>
+                      <a href="https://www.instagram.com/aarniktechnology" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+               class="btn btn-sm text-white d-inline-flex align-items-center justify-content-center"
+               style="background:#E4405F;width:34px;height:34px;border-radius:8px;border:none;">
+              <i class="bi bi-instagram"></i>
+            </a>
+                  </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <h5>Our Services</h5>
+        <ul class="list-unstyled footer-links small">
+                      <li><a href="/services/node-js-development">Node JS Development</a></li>
+                      <li><a href="/services/angular-js-development">Angular JS Development</a></li>
+                      <li><a href="/services/react-js-development">React JS Development</a></li>
+                      <li><a href="/services/laravel-development">Laravel Development</a></li>
+                      <li><a href="/services/python-development">Python Development</a></li>
+                      <li><a href="/services/custom-development">Custom Development</a></li>
+                      <li><a href="/services/ai-ml-development">AI ML Development</a></li>
+                      <li><a href="/services/website-maintenance-development">Website Maintenance Development</a></li>
+                    <li><a href="/service-list" class="fw-semibold text-white">All Services &rarr;</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled footer-links small">
+          <li><a href="/about">About Company</a></li>
+          <li><a href="/ceo">CEO &amp; Leadership</a></li>
+          <li><a href="/products-list">Our Products</a></li>
+          <li><a href="/portfolio-list">Portfolio</a></li>
+          <li><a href="/hiring">Careers</a></li>
+          <li><a href="/internship">Internships</a></li>
+          <li><a href="/training">IT Training</a></li>
+          <li><a href="/workshops">Workshops</a></li>
+          <li><a href="/faq">FAQs</a></li>
+          <li><a href="/testimonials">Testimonials</a></li>
+          <li><a href="/blogs">Blogs</a></li>
+          <li><a href="/contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h5>Hire Dedicated</h5>
+        <ul class="list-unstyled footer-links small mb-3">
+          <li><a href="/hire/php-laravel-developer">Hire PHP / Laravel Developer</a></li>
+          <li><a href="/hire/graphic-designer">Hire Graphic Designer</a></li>
+          <li><a href="/hire/content-writer">Hire Content Writer</a></li>
+          <li><a href="/hire/social-media-manager">Hire Social Media Manager</a></li>
+          <li><a href="/hire/business-development-executive">Hire Business Development</a></li>
+        </ul>
+        <a href="/contact?type=quote" class="btn btn-brand-red btn-sm px-3">Get a Free Quote &rarr;</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>&copy; 2026 Aarnik Technology. All rights reserved.</div>
+      <div class="d-flex gap-3">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms-and-conditions">Terms &amp; Conditions</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp Button (only uses configured Aarnik number) -->
+<a href="https://wa.me/919586248516?text=Hello%20Aarnik%20Technology%2C%20I%20would%20like%20to%20enquire%20about%20your%20services." target="_blank" rel="noopener" class="wa-float" aria-label="Chat on WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- Support Enquiry Launcher (Honest enquiry widget — no fake live agent) -->
+<button type="button" class="support-float-btn" data-bs-toggle="modal" data-bs-target="#supportEnquiryModal" aria-label="Quick Enquiry Support">
+  <i class="bi bi-chat-dots-fill"></i><span class="d-none d-sm-inline">Quick Enquiry</span>
+</button>
+
+<div class="modal fade" id="supportEnquiryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header" style="background: var(--dark-navy); color: #fff;">
+        <div>
+          <h5 class="modal-title text-white mb-0">Aarnik Technology Support</h5>
+          <small class="text-white-50">Send us an enquiry ??? we respond during business hours.</small>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST" action="/forms/contact" data-static-form>
+          <input type="hidden" name="_csrf" value="ce6a42e3951e665caef759cba365b367725491bfab79c41f1b50807374284216">          <input type="text" name="website_url_hp" class="d-none" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="enquiry_type" value="contact">
+          <input type="hidden" name="subject" value="Quick Support Widget Enquiry">
+          <div class="form-feedback"></div>
+          <div class="mb-2"><input type="text" name="full_name" class="form-control" placeholder="Your Name *" required></div>
+          <div class="mb-2"><input type="email" name="email" class="form-control" placeholder="Your Email *" required></div>
+          <div class="mb-2"><input type="text" name="phone" class="form-control" placeholder="Your Contact Number *" required></div>
+          <div class="mb-3"><textarea name="message" class="form-control" rows="3" placeholder="How can we help you? *" required></textarea></div>
+          <button type="submit" class="btn btn-brand-red w-100">Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/public/assets/js/site.js"></script>
+</body>
+</html>
