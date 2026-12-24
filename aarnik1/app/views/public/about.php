@@ -53,9 +53,9 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
       <div class="col-lg-6">
         <div class="p-3 bg-white rounded-4 border shadow-sm text-center">
           <?php if (!empty($page['hero_image'])): ?>
-            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="img-fluid rounded-3" loading="lazy">
+            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="img-fluid rounded-3 w-100" style="object-fit:cover;" loading="lazy">
           <?php else: ?>
-            <img src="<?= e(asset('images/about/about-intro-illustration.svg')) ?>" alt="About Aarnik Technology" class="img-fluid rounded-3" loading="lazy">
+            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="About Aarnik Technology" class="img-fluid rounded-3 w-100" style="object-fit:cover;" loading="lazy">
           <?php endif; ?>
         </div>
       </div>

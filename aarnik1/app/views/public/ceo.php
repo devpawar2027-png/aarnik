@@ -25,15 +25,11 @@ $strengths = [
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-5 text-center">
-        <div class="p-3 bg-white rounded-4 border shadow-sm d-inline-block w-100" style="max-width:380px;">
+        <div class="p-3 bg-white rounded-4 border shadow-sm w-100 mx-auto" style="max-width:440px;">
           <?php if (!empty($page['hero_image'])): ?>
-            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'CEO') ?>" class="img-fluid rounded-3 w-100" style="object-fit:cover;max-height:380px;">
+            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'CEO') ?>" class="img-fluid rounded-3 w-100" style="object-fit:cover;object-position:top center;aspect-ratio:4/4.2;">
           <?php else: ?>
-            <div class="bg-light rounded-3 d-flex flex-column align-items-center justify-content-center py-5">
-              <div class="icon-box rounded-circle mb-3" style="width:92px;height:92px;font-size:2.5rem;"><i class="bi bi-person-badge"></i></div>
-              <div class="fw-bold text-dark"><?= e($s['site_name']) ?> Leadership</div>
-              <small class="text-muted px-3">Upload CEO photograph in Admin &rarr; Pages &rarr; About / CEO</small>
-            </div>
+            <img src="<?= e(asset('images/about/ceo-portrait.jpg')) ?>" alt="<?= e($s['site_name']) ?> Leadership" class="img-fluid rounded-3 w-100" style="object-fit:cover;object-position:top center;aspect-ratio:4/4.2;">
           <?php endif; ?>
         </div>
       </div>
