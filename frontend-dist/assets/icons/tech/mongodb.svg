@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MongoDB">
-  <path fill="#47A248" d="M32 6s15 15.5 15 30.5C47 48.2 38.2 53 32 58c-6.2-5-15-9.8-15-21.5C17 21.5 32 6 32 6z"/>
-  <path fill="#FFFFFF" opacity=".35" d="M32 6v52c6.2-5 15-9.8 15-21.5C47 21.5 32 6 32 6z"/>
-  <rect x="30.5" y="46" width="3" height="12" fill="#4E342E"/>
-</svg>

@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AI and ML">
-  <rect x="14" y="14" width="36" height="36" rx="8" fill="#10243E"/>
-  <g stroke="#00D8FF" stroke-width="2.5" stroke-linecap="round">
-    <path d="M24 14V7M32 14V7M40 14V7M24 50v7M32 50v7M40 50v7"/>
-    <path d="M14 24H7M14 32H7M14 40H7M50 24h7M50 32h7M50 40h7"/>
-  </g>
-  <text x="32" y="38" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="16" fill="#FFFFFF">AI</text>
-  <circle cx="44" cy="20" r="3" fill="#ED3237"/>
-</svg>
