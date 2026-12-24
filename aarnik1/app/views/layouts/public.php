@@ -72,7 +72,9 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
   <script type="application/ld+json"><?= json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 </head>
 <body>
-<?php if (!$dbUp): ?>
+<?php
+$isVercelDeployment = getenv('VERCEL') === '1' || ($_ENV['VERCEL'] ?? '') === '1' || ($_SERVER['VERCEL'] ?? '') === '1';
+if (!$dbUp && !$isVercelDeployment): ?>
   <div class="outage-banner text-center">
     <div class="container">
       <i class="bi bi-exclamation-triangle-fill me-1"></i>
