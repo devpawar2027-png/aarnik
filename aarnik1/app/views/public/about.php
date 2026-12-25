@@ -34,14 +34,16 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
     ['label' => 'SHOWCASE PROJECTS', 'value_text' => (string) $portfolioCount, 'icon' => 'bi-kanban'],
 ];
 ?>
-<!-- 1. Full-Width About Banner -->
-<section class="page-hero">
+<!-- 1. Full-Width About Banner (Centered to match reference at 50% / 100% / 110% zoom) -->
+<section class="page-hero text-center" style="background:linear-gradient(125deg,#0B1A2E 0%,#162A45 100%);">
   <div class="container">
-    <h1><?= e($page['title'] ?? 'About Us') ?></h1>
-    <div class="breadcrumb-pill">
-      <a href="<?= e(url('/')) ?>">Home</a>
-      <span class="breadcrumb-dot"></span>
-      <span>About Us</span>
+    <h1 class="mb-2"><?= e($page['title'] ?? 'About Us') ?></h1>
+    <div class="small fw-semibold text-white-50">
+      <a href="<?= e(url('/')) ?>" class="text-white-50 text-decoration-none">Home</a>
+      <span class="mx-2">/</span>
+      <span>Company</span>
+      <span class="mx-2">/</span>
+      <span style="color:var(--brand-red);">About Us</span>
     </div>
   </div>
 </section>
@@ -53,9 +55,9 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
       <div class="col-lg-6">
         <div class="position-relative overflow-hidden shadow-sm" style="border-radius:16px;background:#F4F7FC;">
           <?php if (!empty($page['hero_image'])): ?>
-            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="w-100 d-block" style="aspect-ratio:11/10;object-fit:cover;object-position:center;" loading="lazy">
+            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="w-100 d-block" style="aspect-ratio:4/3;object-fit:cover;object-position:top center;" loading="lazy">
           <?php else: ?>
-            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="About Aarnik Technology" class="w-100 d-block" style="aspect-ratio:471/432;object-fit:cover;object-position:center;" loading="lazy">
+            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="About Aarnik Technology" class="w-100 d-block" style="aspect-ratio:4/3;object-fit:cover;object-position:top center;" loading="lazy">
           <?php endif; ?>
           <div class="position-absolute d-inline-flex align-items-center gap-2 px-3 py-2 text-white shadow" style="left:16px;bottom:16px;background:rgba(16,30,50,0.92);border:1px solid rgba(255,255,255,0.14);border-radius:10px;backdrop-filter:blur(6px);">
             <i class="bi bi-award-fill fs-5" style="color:var(--brand-red);"></i>
@@ -68,9 +70,10 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
       </div>
 
       <div class="col-lg-6">
-        <h2 class="fw-extrabold text-dark mb-3" style="font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1.2;">
+        <h2 class="fw-extrabold text-dark mb-2" style="font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1.2;">
           All-In-One Professional Solution <span style="color:var(--brand-red);">for Your Business</span>
         </h2>
+        <div style="width:48px;height:3px;background:var(--brand-red);border-radius:2px;margin-bottom:18px;"></div>
 
         <div class="text-muted mb-3" style="font-size:.94rem;line-height:1.72;">
           <?php if (!empty($page['excerpt'])): ?>
@@ -158,8 +161,8 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
 <section class="section-pad section-light">
   <div class="container">
     <div class="text-center mb-5">
-      <span class="section-eyebrow">OUR PURPOSE</span>
-      <h2 class="section-title mb-0">Mission, Vision &amp; Core Values</h2>
+      <span class="section-eyebrow"><i class="bi bi-compass me-1"></i>Our Founding Principles</span>
+      <h2 class="section-title mb-0">Guiding Principles Behind Every Solution</h2>
     </div>
     <div class="row g-4">
       <div class="col-lg-4">
