@@ -219,19 +219,30 @@ $fbPool = ['custom-development.jpg', 'react-js-development.jpg', 'ai-ml-developm
 </section>
 
 <?php else:
-  // Life @ Aarnik / Gallery — Exact 3-column photo grid + pagination
+  // Life @ Aarnik / Gallery — Exact 3x3 photo grid using cropped uploaded Life @ photos
   $galItems = !empty($items) ? $items : [];
-  $galCount = max(9, count($galItems));
+  $lifeImages = [];
+  for ($li = 1; $li <= 9; $li++) {
+      $rel = 'images/life/life-' . str_pad((string) $li, 2, '0', STR_PAD_LEFT) . '.jpg';
+      if (is_file(PUBLIC_PATH . '/assets/' . $rel)) {
+          $lifeImages[] = asset($rel);
+      }
+  }
+  $galCount = max(count($lifeImages), count($galItems), 9);
 ?>
 <section class="section-pad">
   <div class="container">
     <div class="row g-4" id="galGrid">
       <?php for ($k = 0; $k < $galCount; $k++):
         $row = $galItems[$k] ?? [];
-        $imgUrl = !empty($row['image'])
-            ? upload_url($row['image'])
-            : asset('images/services/' . $fbPool[$k % count($fbPool)]);
-        $title = $row['title'] ?? ('Company Moment #' . ($k + 1));
+        if (!empty($row['image'])) {
+            $imgUrl = upload_url($row['image']);
+        } elseif (!empty($lifeImages)) {
+            $imgUrl = $lifeImages[$k % count($lifeImages)];
+        } else {
+            $imgUrl = asset('images/services/' . $fbPool[$k % count($fbPool)]);
+        }
+        $title = $row['title'] ?? ('Life @ ' . $s['site_name'] . ' #' . ($k + 1));
       ?>
         <div class="col-sm-6 col-lg-4">
           <div class="photo-tile-card" data-lightbox-src="<?= e($imgUrl) ?>" data-lightbox-title="<?= e($title) ?>">
