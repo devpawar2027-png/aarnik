@@ -46,20 +46,20 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
   </div>
 </section>
 
-<!-- 2. Company Introduction Split Section -->
+<!-- 2. Company Introduction Split Section (48% 16:9 Image / 52% Content) -->
 <section class="section-pad">
   <div class="container">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-6">
-        <div class="p-3 bg-white rounded-4 border shadow-sm text-center">
+    <div class="about-intro-split">
+      <div class="about-intro-media">
+        <div class="about-intro-img-frame">
           <?php if (!empty($page['hero_image'])): ?>
-            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="img-fluid rounded-3 w-100" style="object-fit:cover;" loading="lazy">
+            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" loading="lazy">
           <?php else: ?>
-            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="About Aarnik Technology" class="img-fluid rounded-3 w-100" style="object-fit:cover;" loading="lazy">
+            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="Aarnik Technology Team Collaboration" loading="lazy">
           <?php endif; ?>
         </div>
       </div>
-      <div class="col-lg-6">
+      <div class="about-intro-content">
         <span class="section-eyebrow">ABOUT <?= e(strtoupper($s['site_name'])) ?></span>
         <h2 class="section-title mb-3"><?= e($page['subtitle'] ?? 'Reliable Engineering, Clear Execution, Long-Term Partnership') ?></h2>
         <div class="text-muted mb-4">
