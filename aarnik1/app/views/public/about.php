@@ -1,31 +1,12 @@
 <?php
-use App\Core\Database;
 use App\Services\PublicData;
 
 $s = PublicData::settings();
 $serviceCount = count(PublicData::services(true));
 $internCount = count(PublicData::internships());
-$trainingCount = 0;
-$portfolioCount = 0;
-$customCounters = [];
-
-if (Database::isAvailable()) {
-    try {
-        $customCounters = Database::fetchAll('SELECT label, value_text, icon FROM counters WHERE status = "active" ORDER BY sort_order, id LIMIT 4');
-    } catch (\Throwable) {
-        $customCounters = [];
-    }
-    try {
-        $trainingCount = (int) Database::fetchValue('SELECT COUNT(*) FROM training_programs WHERE status = "active"', [], 0);
-    } catch (\Throwable) {
-        $trainingCount = 0;
-    }
-    try {
-        $portfolioCount = (int) Database::fetchValue('SELECT COUNT(*) FROM portfolio_projects WHERE status = "active"', [], 0);
-    } catch (\Throwable) {
-        $portfolioCount = 0;
-    }
-}
+$trainingCount = count(PublicData::trainingPrograms());
+$portfolioCount = count(PublicData::portfolio());
+$customCounters = PublicData::counters(4);
 
 $displayCounters = !empty($customCounters) ? $customCounters : [
     ['label' => 'ACTIVE SERVICES', 'value_text' => (string) $serviceCount, 'icon' => 'bi-gear-wide-connected'],
@@ -34,79 +15,183 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
     ['label' => 'SHOWCASE PROJECTS', 'value_text' => (string) $portfolioCount, 'icon' => 'bi-kanban'],
 ];
 ?>
-<!-- 1. Full-Width About Banner (Centered to match reference at 50% / 100% / 110% zoom) -->
-<section class="page-hero text-center" style="background:linear-gradient(125deg,#0B1A2E 0%,#162A45 100%);">
+
+<!-- Scoped CSS ONLY for the About Overview split section -->
+<style>
+.about-overview-section {
+    padding: 64px 0;
+    background: #ffffff;
+}
+.about-overview-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 44px;
+    align-items: stretch;
+}
+.about-img-col {
+    display: flex;
+    flex-direction: column;
+}
+.about-img-wrapper {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    min-height: 28rem;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(15, 28, 46, 0.12);
+    background: #f4f7fc;
+}
+.about-main-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 20%;
+    border-radius: 14px;
+    transition: transform 0.3s ease;
+}
+.about-img-wrapper:hover .about-main-img { transform: scale(1.02); }
+.about-floating-badge {
+    position: absolute;
+    bottom: 22px;
+    left: 22px;
+    z-index: 2;
+    max-width: calc(100% - 44px);
+    background: rgba(15, 28, 46, 0.92);
+    backdrop-filter: blur(8px);
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.about-floating-badge i { color: var(--brand-red, #ED3237); font-size: 1.6rem; }
+.about-badge-text strong { display: block; font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+.about-badge-text span { font-size: 0.82rem; color: #cbd5e1; }
+.about-overview-content h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin: 0 0 12px 0;
+    line-height: 1.25;
+}
+.about-title-bar {
+    width: 65px;
+    height: 3.5px;
+    background-color: var(--brand-red, #ED3237);
+    border-radius: 2px;
+    margin-bottom: 18px;
+}
+.about-overview-lead {
+    font-size: 1.03rem;
+    line-height: 1.68;
+    color: #334155;
+    margin-bottom: 14px;
+    font-weight: 500;
+}
+.about-overview-body {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+.about-highlights-list { margin-bottom: 24px; }
+.about-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1e293b;
+}
+.about-highlight-item i { color: #22c55e; font-size: 1.15rem; margin-top: 2px; flex-shrink: 0; }
+@media (max-width: 991px) {
+    .about-overview-grid { grid-template-columns: 1fr; gap: 36px; }
+    .about-img-wrapper { flex: none; min-height: 0; aspect-ratio: 16 / 9; }
+}
+@media (max-width: 640px) {
+    .about-overview-content h2 { font-size: 1.85rem; }
+}
+</style>
+
+<!-- 1. Standard Aarnik Page Hero Banner -->
+<section class="page-hero">
   <div class="container">
-    <h1 class="mb-2"><?= e($page['title'] ?? 'About Us') ?></h1>
-    <div class="small fw-semibold text-white-50">
-      <a href="<?= e(url('/')) ?>" class="text-white-50 text-decoration-none">Home</a>
-      <span class="mx-2">/</span>
-      <span>Company</span>
-      <span class="mx-2">/</span>
-      <span style="color:var(--brand-red);">About Us</span>
+    <h1><?= e($page['title'] ?? 'About Us') ?></h1>
+    <div class="breadcrumb-pill">
+      <a href="<?= e(url('/')) ?>">Home</a>
+      <span class="breadcrumb-dot"></span>
+      <span>About Us</span>
     </div>
   </div>
 </section>
 
-<!-- 2. Company Introduction Split Section (Reference-matched 2-column layout) -->
-<section class="section-pad">
+<!-- 2. Reference-Matched Overview Split Section (ONLY this section uses the reference layout) -->
+<section class="about-overview-section">
   <div class="container">
-    <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-lg-6">
-        <div class="position-relative overflow-hidden shadow-sm" style="border-radius:16px;background:#F4F7FC;">
+    <div class="about-overview-grid">
+      <div class="about-img-col">
+        <div class="about-img-wrapper">
           <?php if (!empty($page['hero_image'])): ?>
-            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="w-100 d-block" style="aspect-ratio:4/3;object-fit:cover;object-position:top center;" loading="lazy">
+            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($s['site_name']) ?> Team" class="about-main-img">
           <?php else: ?>
-            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="About Aarnik Technology" class="w-100 d-block" style="aspect-ratio:4/3;object-fit:cover;object-position:top center;" loading="lazy">
+            <img src="<?= e(asset('images/about/aarnik-team-about.jpg')) ?>" alt="<?= e($s['site_name']) ?> Team" width="1672" height="941" class="about-main-img">
           <?php endif; ?>
-          <div class="position-absolute d-inline-flex align-items-center gap-2 px-3 py-2 text-white shadow" style="left:16px;bottom:16px;background:rgba(16,30,50,0.92);border:1px solid rgba(255,255,255,0.14);border-radius:10px;backdrop-filter:blur(6px);">
-            <i class="bi bi-award-fill fs-5" style="color:var(--brand-red);"></i>
-            <div class="lh-sm">
-              <div class="fw-bold" style="font-size:.82rem;"><?= e($s['site_name']) ?></div>
-              <div class="text-white-50" style="font-size:.68rem;">Ahmedabad &bull; India</div>
+
+          <div class="about-floating-badge">
+            <i class="bi bi-award-fill"></i>
+            <div class="about-badge-text">
+              <strong><?= e($s['site_name']) ?></strong>
+              <span>Ahmedabad &bull; India</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="col-lg-6">
-        <h2 class="fw-extrabold text-dark mb-2" style="font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1.2;">
-          All-In-One Professional Solution <span style="color:var(--brand-red);">for Your Business</span>
-        </h2>
-        <div style="width:48px;height:3px;background:var(--brand-red);border-radius:2px;margin-bottom:18px;"></div>
+      <div class="about-overview-content">
+        <h2>All-In-One Professional Solution <span style="color: var(--brand-red, #ED3237);">for Your Business</span></h2>
+        <div class="about-title-bar"></div>
 
-        <div class="text-muted mb-3" style="font-size:.94rem;line-height:1.72;">
-          <?php if (!empty($page['excerpt'])): ?>
-            <p class="text-dark fw-medium mb-3"><?= e($page['excerpt']) ?></p>
-          <?php endif; ?>
-          <p class="mb-0">Headquartered in Navrangpura, Ahmedabad, <?= e($s['site_name']) ?> partners with startups, growing businesses, and enterprises to engineer dependable web applications, REST APIs, mobile apps, and practical digital growth solutions built for long-term scalability.</p>
+        <p class="about-overview-lead">
+          <?= e(!empty($page['excerpt']) ? $page['excerpt'] : ($s['site_name'] . ' delivers dependable web engineering, mobile app development, AI/ML solutions, and digital marketing services focused on measurable quality and long-term partnership.')) ?>
+        </p>
+
+        <p class="about-overview-body">
+          Headquartered at <?= e($s['contact_address']) ?>, <?= e($s['site_name']) ?> partners with startups, growing businesses, and enterprises to turn technical requirements into scalable, maintainable digital products — alongside structured industrial training and internships for emerging engineers.
+        </p>
+
+        <div class="about-highlights-list">
+          <div class="about-highlight-item">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>End-to-end IT engineering across web, mobile, AI/ML &amp; digital marketing</span>
+          </div>
+          <div class="about-highlight-item">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Agile delivery with transparent milestones and regular client demos</span>
+          </div>
+          <div class="about-highlight-item">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Clean, documented codebase with security and privacy built in</span>
+          </div>
+          <div class="about-highlight-item">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Scalable architectures designed for reliability and maintainability</span>
+          </div>
         </div>
 
-        <ul class="list-unstyled d-flex flex-column gap-2 mb-4" style="font-size:.9rem;">
-          <li class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
-            <span class="text-dark">End-to-end IT engineering across web, mobile, AI/ML &amp; digital marketing</span>
-          </li>
-          <li class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
-            <span class="text-dark">Agile delivery with transparent milestones and regular client demos</span>
-          </li>
-          <li class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
-            <span class="text-dark">Clean, documented codebase with security and privacy built in</span>
-          </li>
-          <li class="d-flex align-items-start gap-2">
-            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
-            <span class="text-dark">Scalable architectures designed for reliability and maintainability</span>
-          </li>
-        </ul>
-
         <div class="d-flex flex-wrap gap-3">
-          <a href="<?= e(url('contact?type=quote')) ?>" class="btn btn-brand-red rounded-pill px-4 py-2 fw-semibold">
-            Discuss Your Project <span class="ms-1">&rarr;</span>
+          <a href="<?= e(url('contact?type=quote')) ?>" class="btn btn-brand-red btn-lg px-4">
+            <span>Discuss Your Project</span> <i class="bi bi-arrow-right ms-1"></i>
           </a>
-          <a href="<?= e(url('service-list')) ?>" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold bg-white">
-            <i class="bi bi-layers me-1"></i> Explore Our Services
+          <a href="<?= e(url('service-list')) ?>" class="btn btn-outline-dark btn-lg px-4 bg-white">
+            <i class="bi bi-layers me-1"></i> <span>Explore Our Services</span>
           </a>
         </div>
       </div>
@@ -114,7 +199,7 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
   </div>
 </section>
 
-<!-- 3. Animated Live Database Stats Strip -->
+<!-- 3. Existing Aarnik Animated Stats Strip -->
 <section class="py-4 section-light">
   <div class="container">
     <div class="row g-3 justify-content-center">
@@ -131,7 +216,7 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
   </div>
 </section>
 
-<!-- 4. What We Do Split Section -->
+<!-- 4. Existing Aarnik What We Do Split Section -->
 <section class="section-pad">
   <div class="container">
     <div class="row align-items-center g-5">
@@ -142,7 +227,7 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
         <div class="row g-2 mb-4">
           <?php foreach (['Web & API Engineering', 'Mobile App Development', 'AI & ML Automation', 'E-Commerce Solutions', 'SEO & Digital Marketing', 'Industrial IT Training'] as $cap): ?>
             <div class="col-sm-6">
-              <div class="home-cap-pill"><span class="cap-dot"></span><?= e($cap) ?></div>
+              <div class="p-2 px-3 bg-light rounded border small fw-semibold"><i class="bi bi-check2-circle text-danger me-2"></i><?= e($cap) ?></div>
             </div>
           <?php endforeach; ?>
         </div>
@@ -157,12 +242,12 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
   </div>
 </section>
 
-<!-- 5. Mission, Vision & Core Values Cards -->
+<!-- 5. Existing Aarnik Mission, Vision & Core Values Cards -->
 <section class="section-pad section-light">
   <div class="container">
     <div class="text-center mb-5">
-      <span class="section-eyebrow"><i class="bi bi-compass me-1"></i>Our Founding Principles</span>
-      <h2 class="section-title mb-0">Guiding Principles Behind Every Solution</h2>
+      <span class="section-eyebrow">OUR PURPOSE</span>
+      <h2 class="section-title mb-0">Mission, Vision &amp; Core Values</h2>
     </div>
     <div class="row g-4">
       <div class="col-lg-4">
@@ -190,13 +275,13 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
   </div>
 </section>
 
-<!-- 6. Industries We Serve Split Section -->
+<!-- 6. Existing Aarnik Industries We Serve Split Section -->
 <section class="section-pad">
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-6">
         <div class="p-3 bg-white rounded-4 border shadow-sm text-center">
-          <img src="<?= e(asset('images/about/industry-serve-illustration.svg')) ?>" alt="Industries Served" class="img-fluid rounded-3" loading="lazy">
+          <img src="<?= e(asset('images/about/industry-serve-illustration.svg')) ?>" alt="Industries Served by Aarnik Technology" class="img-fluid rounded-3" loading="lazy">
         </div>
       </div>
       <div class="col-lg-6">
@@ -204,55 +289,26 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
         <h2 class="section-title mb-3">Serving Diverse Business Sectors</h2>
         <p class="text-muted mb-4">From startups and education institutes to retail, healthcare, manufacturing, logistics, and professional services, we adapt every solution to your domain requirements.</p>
         <div class="d-flex flex-wrap gap-2 mb-4">
-          <?php foreach (['Startups', 'Education', 'Healthcare', 'Retail & E-Commerce', 'Manufacturing', 'Logistics', 'Real Estate', 'Travel & Hospitality'] as $ind): ?>
-            <span class="badge bg-light text-dark border px-3 py-2"><?= e($ind) ?></span>
+          <?php foreach (['Startups', 'Education', 'Healthcare', 'Retail & E-Commerce', 'Manufacturing', 'Logistics', 'Real Estate', 'Travel & Hospitality', 'Media & Entertainment'] as $ind): ?>
+            <span class="badge bg-light text-dark border px-3 py-2 fw-semibold"><?= e($ind) ?></span>
           <?php endforeach; ?>
         </div>
-        <a href="<?= e(url('portfolio-list')) ?>" class="btn btn-outline-brand px-4">Explore Portfolio</a>
+        <a href="<?= e(url('portfolio-list')) ?>" class="btn btn-brand-blue px-4">Explore Portfolio &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 7. CTA Band -->
+<!-- 7. Existing Aarnik CTA Band -->
 <section class="section-pad pt-0">
   <div class="container">
     <div class="cta-band text-center">
-      <h2 class="mb-3">Let&rsquo;s Build Something Reliable Together</h2>
+      <h2 class="mb-3">Ready to Discuss Your Project or Training Goals?</h2>
       <p class="text-white-50 mx-auto mb-4" style="max-width:600px;">Connect with <?= e($s['site_name']) ?> for software development, mobile apps, digital marketing, or structured IT training.</p>
-      <div class="d-flex justify-content-center flex-wrap gap-3">
-        <a href="<?= e(url('contact?type=quote')) ?>" class="btn btn-brand-red btn-lg">Get Free Quote &rarr;</a>
-        <a href="<?= e(url('contact')) ?>" class="btn btn-outline-light btn-lg">Contact Us</a>
+      <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a href="<?= e(url('contact?type=quote')) ?>" class="btn btn-brand-red btn-lg px-4">Get Free Quote &rarr;</a>
+        <a href="<?= e(url('internship-in-ahmedabad')) ?>" class="btn btn-outline-light btn-lg px-4">Explore Internships</a>
       </div>
     </div>
   </div>
 </section>
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-  const counters = document.querySelectorAll('[data-counter-target]');
-  if (counters.length && 'IntersectionObserver' in window) {
-    const cObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        const raw = (el.getAttribute('data-counter-target') || '').trim();
-        const m = raw.match(/^(\d+)(.*)$/);
-        if (m) {
-          const end = parseInt(m[1], 10);
-          const suffix = m[2] || '';
-          const t0 = performance.now();
-          const tick = (now) => {
-            const p = Math.min(1, (now - t0) / 900);
-            el.textContent = Math.round(end * p) + suffix;
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-        obs.unobserve(el);
-      });
-    }, { threshold: 0.3 });
-    counters.forEach(c => cObs.observe(c));
-  }
-});
-</script>
