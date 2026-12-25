@@ -46,29 +46,65 @@ $displayCounters = !empty($customCounters) ? $customCounters : [
   </div>
 </section>
 
-<!-- 2. Company Introduction Split Section -->
+<!-- 2. Company Introduction Split Section (Reference-matched 2-column layout) -->
 <section class="section-pad">
   <div class="container">
     <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-lg-5 text-center">
-        <div class="p-2 bg-white rounded-4 border shadow-sm mx-auto" style="max-width: 488px;">
+      <div class="col-lg-6">
+        <div class="position-relative overflow-hidden shadow-sm" style="border-radius:16px;background:#F4F7FC;">
           <?php if (!empty($page['hero_image'])): ?>
-            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="img-fluid rounded-3 w-100" style="aspect-ratio:471/432;object-fit:cover;object-position:center;display:block;" loading="lazy">
+            <img src="<?= e(upload_url($page['hero_image'])) ?>" alt="<?= e($page['title'] ?? 'About Aarnik Technology') ?>" class="w-100 d-block" style="aspect-ratio:11/10;object-fit:cover;object-position:center;" loading="lazy">
           <?php else: ?>
-            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="About Aarnik Technology" width="471" height="432" class="img-fluid rounded-3 w-100" style="aspect-ratio:471/432;object-fit:cover;object-position:center;display:block;" loading="lazy">
+            <img src="<?= e(asset('images/about/about-team-collage.jpg')) ?>" alt="About Aarnik Technology" class="w-100 d-block" style="aspect-ratio:471/432;object-fit:cover;object-position:center;" loading="lazy">
           <?php endif; ?>
+          <div class="position-absolute d-inline-flex align-items-center gap-2 px-3 py-2 text-white shadow" style="left:16px;bottom:16px;background:rgba(16,30,50,0.92);border:1px solid rgba(255,255,255,0.14);border-radius:10px;backdrop-filter:blur(6px);">
+            <i class="bi bi-award-fill fs-5" style="color:var(--brand-red);"></i>
+            <div class="lh-sm">
+              <div class="fw-bold" style="font-size:.82rem;"><?= e($s['site_name']) ?></div>
+              <div class="text-white-50" style="font-size:.68rem;">Ahmedabad &bull; India</div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="col-lg-7">
-        <span class="section-eyebrow">ABOUT <?= e(strtoupper($s['site_name'])) ?></span>
-        <h2 class="section-title mb-3"><?= e($page['subtitle'] ?? 'Reliable Engineering, Clear Execution, Long-Term Partnership') ?></h2>
-        <div class="text-muted mb-4">
-          <?= !empty($page['excerpt']) ? '<p class="lead fs-6">' . e($page['excerpt']) . '</p>' : '' ?>
-          <?= sanitize_html($page['content'] ?? '<p>Aarnik Technology builds secure web applications, mobile apps, AI/ML solutions, digital marketing strategies, and practical industrial training programs from Ahmedabad, Gujarat.</p>') ?>
+
+      <div class="col-lg-6">
+        <h2 class="fw-extrabold text-dark mb-3" style="font-size:clamp(1.75rem,2.6vw,2.35rem);line-height:1.2;">
+          All-In-One Professional Solution <span style="color:var(--brand-red);">for Your Business</span>
+        </h2>
+
+        <div class="text-muted mb-3" style="font-size:.94rem;line-height:1.72;">
+          <?php if (!empty($page['excerpt'])): ?>
+            <p class="text-dark fw-medium mb-3"><?= e($page['excerpt']) ?></p>
+          <?php endif; ?>
+          <p class="mb-0">Headquartered in Navrangpura, Ahmedabad, <?= e($s['site_name']) ?> partners with startups, growing businesses, and enterprises to engineer dependable web applications, REST APIs, mobile apps, and practical digital growth solutions built for long-term scalability.</p>
         </div>
+
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-4" style="font-size:.9rem;">
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
+            <span class="text-dark">End-to-end IT engineering across web, mobile, AI/ML &amp; digital marketing</span>
+          </li>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
+            <span class="text-dark">Agile delivery with transparent milestones and regular client demos</span>
+          </li>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
+            <span class="text-dark">Clean, documented codebase with security and privacy built in</span>
+          </li>
+          <li class="d-flex align-items-start gap-2">
+            <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" style="color:#16A34A;"></i>
+            <span class="text-dark">Scalable architectures designed for reliability and maintainability</span>
+          </li>
+        </ul>
+
         <div class="d-flex flex-wrap gap-3">
-          <a href="<?= e(url('service-list')) ?>" class="btn btn-brand-red px-4">Explore Services <span class="ms-1">&rarr;</span></a>
-          <a href="<?= e(url('ceo')) ?>" class="btn btn-outline-brand px-4">CEO Message</a>
+          <a href="<?= e(url('contact?type=quote')) ?>" class="btn btn-brand-red rounded-pill px-4 py-2 fw-semibold">
+            Discuss Your Project <span class="ms-1">&rarr;</span>
+          </a>
+          <a href="<?= e(url('service-list')) ?>" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold bg-white">
+            <i class="bi bi-layers me-1"></i> Explore Our Services
+          </a>
         </div>
       </div>
     </div>
