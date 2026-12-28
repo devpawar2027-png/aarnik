@@ -198,48 +198,11 @@ $sidebarGroups = [
 
   <div class="admin-main">
     <header class="admin-topbar">
-      <?php
-      $lastLogin = null;
-      $newEnqCount = 0;
-      $newIntCount = 0;
-      $newJobCount = 0;
-      if (\App\Core\Database::isAvailable()) {
-          try {
-              $lastLogin = \App\Core\Database::fetchOne('SELECT admin_name, ip_address, created_at FROM activity_logs WHERE action = "login" ORDER BY id DESC LIMIT 1');
-              $newEnqCount = (int) \App\Core\Database::fetchValue('SELECT COUNT(*) FROM contact_enquiries WHERE status = "new"', [], 0);
-              $newIntCount = (int) \App\Core\Database::fetchValue('SELECT COUNT(*) FROM internship_applications WHERE status = "new"', [], 0);
-              $newJobCount = (int) \App\Core\Database::fetchValue('SELECT COUNT(*) FROM job_applications WHERE status = "new"', [], 0);
-          } catch (\Throwable) {}
-      }
-      $totalAlerts = $newEnqCount + $newIntCount + $newJobCount;
-      ?>
-      <div class="d-flex align-items-center gap-3 flex-wrap">
+      <div class="d-flex align-items-center gap-3">
         <button class="btn btn-sm btn-outline-secondary d-lg-none" id="sidebarToggle" aria-label="Toggle sidebar"><i class="bi bi-list fs-5"></i></button>
         <h6 class="mb-0 fw-bold text-dark"><?= e($heading ?? 'Dashboard') ?></h6>
-        <div class="d-none d-xl-flex align-items-center gap-3 small text-muted border-start ps-3">
-          <span><i class="bi bi-calendar3 me-1"></i><?= e(date('d M, Y (D)')) ?></span>
-          <span><i class="bi bi-clock me-1"></i><span id="adminLiveClock"><?= e(date('h:i:s A')) ?></span></span>
-          <?php if ($lastLogin): ?>
-            <span><strong>Last Login:</strong> <?= e($lastLogin['admin_name']) ?> &middot; <?= e(date('d M, y h:i A', strtotime($lastLogin['created_at']))) ?> &middot; IP: <?= e($lastLogin['ip_address'] ?? '—') ?></span>
-          <?php endif; ?>
-        </div>
       </div>
       <div class="d-flex align-items-center gap-2">
-        <div class="dropdown">
-          <button class="btn btn-sm btn-light border position-relative" data-bs-toggle="dropdown" aria-label="Notifications">
-            <i class="bi bi-bell"></i>
-            <?php if ($totalAlerts > 0): ?>
-              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size:.6rem;"><?= $totalAlerts ?></span>
-            <?php endif; ?>
-          </button>
-          <ul class="dropdown-menu dropdown-menu-end" style="min-width:220px;">
-            <li class="px-3 py-1 small fw-bold text-muted">New Submissions</li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item d-flex justify-content-between small" href="<?= e(url('admin/m/contact_enquiries')) ?>"><span>Contact Enquiries</span><span class="badge bg-primary-subtle text-primary"><?= $newEnqCount ?></span></a></li>
-            <li><a class="dropdown-item d-flex justify-content-between small" href="<?= e(url('admin/m/internship_applications')) ?>"><span>Internship Apps</span><span class="badge bg-danger-subtle text-danger"><?= $newIntCount ?></span></a></li>
-            <li><a class="dropdown-item d-flex justify-content-between small" href="<?= e(url('admin/m/job_applications')) ?>"><span>Career Apps</span><span class="badge bg-secondary-subtle text-secondary"><?= $newJobCount ?></span></a></li>
-          </ul>
-        </div>
         <a href="<?= e(url('/')) ?>" target="_blank" class="btn btn-sm btn-outline-primary"><i class="bi bi-box-arrow-up-right me-1"></i><span class="d-none d-sm-inline">View Site</span></a>
         <div class="dropdown">
           <button class="btn btn-sm btn-light border dropdown-toggle" data-bs-toggle="dropdown">
@@ -292,12 +255,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (q !== '' && visibleSubs > 0 && col) col.classList.add('show');
     });
   });
-  const clockEl = document.getElementById('adminLiveClock');
-  if (clockEl) {
-    setInterval(() => {
-      clockEl.textContent = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
-    }, 1000);
-  }
 });
 </script>
 </body>

@@ -38,9 +38,6 @@ final class AdminDashboardController
             'portfolio' => (int) Database::fetchValue('SELECT COUNT(*) FROM portfolio_projects', [], 0),
             'blogs' => (int) Database::fetchValue('SELECT COUNT(*) FROM blogs', [], 0),
             'clients' => (int) Database::fetchValue('SELECT COUNT(*) FROM clients', [], 0),
-            'apps' => (int) Database::fetchValue('SELECT COUNT(*) FROM company_apps', [], 0),
-            'testimonials' => (int) Database::fetchValue('SELECT COUNT(*) FROM testimonials', [], 0),
-            'photos' => (int) Database::fetchValue('SELECT COUNT(*) FROM company_gallery', [], 0),
             'team' => (int) Database::fetchValue('SELECT COUNT(*) FROM team_members', [], 0),
             'contact_enquiries' => (int) Database::fetchValue('SELECT COUNT(*) FROM contact_enquiries', [], 0),
             'service_enquiries' => (int) Database::fetchValue('SELECT COUNT(*) FROM service_enquiries', [], 0),
@@ -69,12 +66,8 @@ final class AdminDashboardController
              ) t GROUP BY status'
         );
 
-        $recentEnquiries = Database::fetchAll('SELECT id, full_name, phone, email, enquiry_type, status, created_at FROM contact_enquiries ORDER BY id DESC LIMIT 5');
-        $recentInterns = Database::fetchAll('SELECT id, full_name, phone, email, program_name, domain, status, created_at FROM internship_applications ORDER BY id DESC LIMIT 5');
-        $recentServiceEnq = Database::fetchAll('SELECT id, full_name, phone, email, service_name, status, created_at FROM service_enquiries ORDER BY id DESC LIMIT 5');
-        $recentCareers = Database::fetchAll('SELECT id, full_name, phone, email, job_title, status, created_at FROM job_applications ORDER BY id DESC LIMIT 5');
-        $recentQuotes = Database::fetchAll('SELECT id, full_name, company, subject, phone, email, created_at FROM contact_enquiries WHERE enquiry_type = "quote" ORDER BY id DESC LIMIT 5');
-        $recentBlogs = Database::fetchAll('SELECT id, title, published_at, created_at, status FROM blogs ORDER BY id DESC LIMIT 5');
+        $recentEnquiries = Database::fetchAll('SELECT id, full_name, email, enquiry_type, status, created_at FROM contact_enquiries ORDER BY id DESC LIMIT 5');
+        $recentInterns = Database::fetchAll('SELECT id, full_name, program_name, domain, status, created_at FROM internship_applications ORDER BY id DESC LIMIT 5');
         $recentLogs = Database::fetchAll('SELECT admin_name, action, module, description, created_at FROM activity_logs ORDER BY id DESC LIMIT 8');
 
         View::render('admin/dashboard', [
@@ -89,10 +82,6 @@ final class AdminDashboardController
             'statusRows' => $statusRows,
             'recentEnquiries' => $recentEnquiries,
             'recentInterns' => $recentInterns,
-            'recentServiceEnq' => $recentServiceEnq,
-            'recentCareers' => $recentCareers,
-            'recentQuotes' => $recentQuotes,
-            'recentBlogs' => $recentBlogs,
             'recentLogs' => $recentLogs,
         ], 'layouts/admin');
     }
