@@ -17,7 +17,7 @@
             <img src="<?= e($wImg) ?>" alt="<?= e($w['title']) ?>" class="card-thumb" loading="lazy">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <span class="small fw-semibold text-danger"><?= e($w['topic'] ?? 'Workshop') ?></span>
-              <?php if ((int)($w['is_demo'] ?? 0) === 1): ?><span class="demo-badge">Demo</span><?php endif; ?>
+              <?php // Demo badge removed ?>
             </div>
             <h2 class="h5 mb-2"><?= e($w['title']) ?></h2>
             <p class="small text-muted flex-grow-1 mb-2"><?= e($w['description'] ?? '') ?></p>

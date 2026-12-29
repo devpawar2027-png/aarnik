@@ -6,7 +6,7 @@
 </div></section>
 <section class="section-pad"><div class="container"><div class="row g-5">
   <div class="col-lg-7">
-    <?php if ((int)$product['is_demo'] === 1): ?><div class="alert alert-warning"><i class="bi bi-info-circle me-2"></i><strong>Demonstration Content:</strong> Replace with live product details in Admin Panel &rarr; Products.</div><?php endif; ?>
+    <?php // Demo alert removed ?>
     <?php if (!empty($product['image'])): ?><img src="<?= e(upload_url($product['image'])) ?>" alt="<?= e($product['name']) ?>" class="img-fluid rounded-3 mb-4"><?php endif; ?>
     <h2 class="h4 mb-3">Overview</h2>
     <div><?= sanitize_html($product['overview']) ?></div>

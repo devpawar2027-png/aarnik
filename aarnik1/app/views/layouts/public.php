@@ -32,7 +32,10 @@ $careerActive = is_active('/hiring') || is_active('/apply-for-job') || is_active
   <meta property="og:type" content="website">
   <meta property="og:url" content="<?= e($canonical) ?>">
   <meta property="og:image" content="<?= e(!empty($seo['og_image']) ? upload_url($seo['og_image']) : logo_url()) ?>">
-  <link rel="icon" type="image/png" href="<?= e(logo_url()) ?>">
+  <link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('branding/favicon-32.png')) ?>?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="<?= e(asset('branding/favicon-64.png')) ?>?v=2">
+  <link rel="shortcut icon" href="<?= e(asset('branding/favicon.ico')) ?>?v=2">
+  <link rel="apple-touch-icon" sizes="192x192" href="<?= e(asset('branding/favicon-192.png')) ?>?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">

@@ -19,7 +19,7 @@
           <img src="<?= e($pfImg) ?>" alt="<?= e($pf['title']) ?>" class="card-thumb" loading="lazy">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="small fw-semibold text-primary"><?= e($pf['category_name'] ?? 'Showcase') ?></span>
-            <?php if ((int)$pf['is_demo'] === 1): ?><span class="demo-badge">Demo Project</span><?php endif; ?>
+            <?php // Demo badge removed ?>
           </div>
           <h2 class="h5 mb-2"><?= e($pf['title']) ?></h2>
           <p class="small text-muted flex-grow-1 mb-2"><?= e($pf['short_description']) ?></p>

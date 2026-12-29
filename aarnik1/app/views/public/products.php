@@ -15,7 +15,7 @@
           <img src="<?= e($pImg) ?>" alt="<?= e($p['name']) ?>" class="card-thumb" loading="lazy">
           <div class="d-flex justify-content-between align-items-center mb-2">
             <span class="small fw-semibold text-primary"><?= e($p['category_name'] ?? 'Product') ?></span>
-            <?php if ((int)$p['is_demo'] === 1): ?><span class="demo-badge">Demo</span><?php endif; ?>
+            <?php // Demo badge removed ?>
           </div>
           <h2 class="h5 mb-2"><?= e($p['name']) ?></h2>
           <p class="small text-muted flex-grow-1 mb-3"><?= e($p['short_description']) ?></p>

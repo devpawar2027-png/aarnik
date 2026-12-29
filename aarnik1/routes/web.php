@@ -119,12 +119,17 @@ $router->post('/admin/reset-password', [AdminAuthController::class, 'resetPasswo
 
 // Admin Dashboard, Profile, Media, Users, Roles, Private Downloads
 $router->get('/admin', [AdminDashboardController::class, 'index']);
+$router->get('/admin/reports/inquiry', [\App\Controllers\AdminReportController::class, 'inquiry']);
+$router->get('/admin/reports/inquiry/export', [\App\Controllers\AdminReportController::class, 'export']);
+$router->get('/admin/reports/inquiry/{category}', [\App\Controllers\AdminReportController::class, 'categoryReport']);
 $router->get('/admin/profile', [AdminAuthController::class, 'profile']);
 $router->post('/admin/profile', [AdminAuthController::class, 'updateProfile']);
 $router->post('/admin/profile/password', [AdminAuthController::class, 'changePassword']);
 
 $router->get('/admin/media', [AdminDashboardController::class, 'media']);
 $router->post('/admin/media/upload', [AdminDashboardController::class, 'mediaUpload']);
+$router->post('/admin/media/folder/create', [AdminDashboardController::class, 'mediaCreateFolder']);
+$router->post('/admin/media/item/delete', [AdminDashboardController::class, 'mediaDeleteItem']);
 $router->post('/admin/media/{id}/delete', [AdminDashboardController::class, 'mediaDelete']);
 $router->get('/admin/download/{type}/{id}', [AdminDashboardController::class, 'downloadPrivate']);
 
@@ -140,6 +145,11 @@ $router->post('/admin/m/{key}/store', [AdminCrudController::class, 'store']);
 $router->get('/admin/m/{key}/export', [AdminCrudController::class, 'exportCsv']);
 $router->get('/admin/m/{key}/{id}/edit', [AdminCrudController::class, 'edit']);
 $router->post('/admin/m/{key}/{id}/update', [AdminCrudController::class, 'update']);
+$router->post('/admin/m/{key}/{id}/status', [AdminCrudController::class, 'updateStatus']);
+$router->post('/admin/m/{key}/{id}/toggle', [AdminCrudController::class, 'toggleStatus']);
+$router->post('/admin/m/{key}/{id}/sequence', [AdminCrudController::class, 'updateSequence']);
+$router->get('/admin/m/{key}/{id}/faq', [AdminCrudController::class, 'faqs']);
+$router->post('/admin/m/{key}/{id}/faq/save', [AdminCrudController::class, 'saveFaqs']);
 $router->post('/admin/m/{key}/{id}/delete', [AdminCrudController::class, 'delete']);
 
 return $router;

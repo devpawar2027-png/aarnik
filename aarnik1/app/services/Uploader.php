@@ -58,10 +58,14 @@ final class Uploader
             return ['ok' => false, 'message' => 'Unsupported file format (' . $mime . ').'];
         }
 
-        $originalExt = strtolower(pathinfo((string) ($file['name'] ?? ''), PATHINFO_EXTENSION));
+        $rawBase = strtolower(basename((string) ($file['name'] ?? '')));
+        $originalExt = strtolower(pathinfo($rawBase, PATHINFO_EXTENSION));
         $safeExt = $allowedMimes[$mime];
+        if (!$private && preg_match('/\.(php|phtml|phar|php[0-9]|htaccess|js|mjs|html?|svg|exe|sh|bat|cmd|ps1|zip|rar)\./i', $rawBase)) {
+            return ['ok' => false, 'message' => 'Unsafe filename detected. Only clean image files are allowed.'];
+        }
         if (!in_array($originalExt, array_merge(array_values($allowedMimes), ['jpeg']), true)) {
-            return ['ok' => false, 'message' => 'File extension does not match allowed formats.'];
+            return ['ok' => false, 'message' => 'Only JPG, JPEG, PNG, WebP, and GIF image files are allowed.'];
         }
 
         // Additional check for images
@@ -69,7 +73,9 @@ final class Uploader
             return ['ok' => false, 'message' => 'Uploaded file is not a valid image.'];
         }
 
-        $safeFolder = preg_replace('/[^a-z0-9_-]/i', '', $folder) ?: 'general';
+        $folderParts = array_filter(explode('/', str_replace('\\', '/', $folder)), fn($p) => $p !== '' && $p !== '.' && $p !== '..');
+        $cleanParts = array_values(array_filter(array_map(fn($p) => preg_replace('/[^a-z0-9_-]/i', '', $p), $folderParts)));
+        $safeFolder = $cleanParts ? implode('/', $cleanParts) : 'general';
         $targetDir = ($private ? PRIVATE_UPLOAD_PATH : UPLOAD_PATH) . '/' . $safeFolder;
         if (!is_dir($targetDir) && !@mkdir($targetDir, 0750, true)) {
             return ['ok' => false, 'message' => 'Unable to create upload directory.'];

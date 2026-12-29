@@ -22,17 +22,22 @@ final class Auth
         if (!$userId) {
             $userId = self::attemptRememberCookie();
         }
-        if (!$userId) {
+        if (!$userId || !Database::isAvailable()) {
             return null;
         }
-        $user = Database::fetchOne(
-            'SELECT u.id, u.role_id, u.full_name, u.email, u.username, u.phone, u.avatar, u.status, u.last_login_at,
-                    r.name AS role_name, r.slug AS role_slug
-             FROM admin_users u
-             INNER JOIN roles r ON r.id = u.role_id
-             WHERE u.id = ? AND u.status = "active" LIMIT 1',
-            [(int) $userId]
-        );
+        try {
+            $user = Database::fetchOne(
+                'SELECT u.id, u.role_id, u.full_name, u.email, u.username, u.phone, u.avatar, u.status, u.last_login_at,
+                        r.name AS role_name, r.slug AS role_slug
+                 FROM admin_users u
+                 INNER JOIN roles r ON r.id = u.role_id
+                 WHERE u.id = ? AND u.status = "active" LIMIT 1',
+                [(int) $userId]
+            );
+        } catch (\Throwable $e) {
+            error_log('[Auth::user Error] ' . $e->getMessage());
+            return null;
+        }
         if (!$user) {
             self::logout();
             return null;
@@ -62,14 +67,19 @@ final class Auth
             return true;
         }
         if (self::$cachedPerms === null) {
-            $rows = Database::fetchAll(
-                'SELECT p.slug
-                 FROM role_permissions rp
-                 INNER JOIN permissions p ON p.id = rp.permission_id
-                 WHERE rp.role_id = ?',
-                [(int) $user['role_id']]
-            );
-            self::$cachedPerms = array_column($rows, 'slug');
+            try {
+                $rows = Database::fetchAll(
+                    'SELECT p.slug
+                     FROM role_permissions rp
+                     INNER JOIN permissions p ON p.id = rp.permission_id
+                     WHERE rp.role_id = ?',
+                    [(int) $user['role_id']]
+                );
+                self::$cachedPerms = array_column($rows, 'slug');
+            } catch (\Throwable $e) {
+                error_log('[Auth::can Error] ' . $e->getMessage());
+                self::$cachedPerms = [];
+            }
         }
         return in_array($permission, self::$cachedPerms, true);
     }
@@ -196,10 +206,15 @@ final class Auth
         if (strlen($selector) < 16 || strlen($validator) < 32 || !Database::isAvailable()) {
             return null;
         }
-        $row = Database::fetchOne(
-            'SELECT * FROM admin_remember_tokens WHERE selector = ? AND expires_at > NOW() LIMIT 1',
-            [$selector]
-        );
+        try {
+            $row = Database::fetchOne(
+                'SELECT * FROM admin_remember_tokens WHERE selector = ? AND expires_at > NOW() LIMIT 1',
+                [$selector]
+            );
+        } catch (\Throwable $e) {
+            error_log('[Auth::attemptRememberCookie Error] ' . $e->getMessage());
+            return null;
+        }
         if (!$row || !hash_equals($row['token_hash'], hash('sha256', $validator))) {
             self::clearRememberCookie();
             return null;

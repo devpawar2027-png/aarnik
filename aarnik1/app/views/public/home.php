@@ -328,9 +328,7 @@ $homeTabs = [
             <a href="<?= e(url('portfolio/' . $pf['slug'])) ?>" class="home-pf-card text-decoration-none">
               <div class="home-pf-thumb position-relative">
                 <img src="<?= e($pfImg) ?>" alt="<?= e($pf['title']) ?>" loading="lazy">
-                <?php if ((int)$pf['is_demo'] === 1): ?>
-                  <span class="demo-badge position-absolute top-0 end-0 m-2">Demo</span>
-                <?php endif; ?>
+                <?php // Demo badge removed ?>
               </div>
               <div class="home-pf-bar">
                 <div class="text-truncate fw-bold text-white small"><?= e($pf['title']) ?></div>
@@ -416,7 +414,7 @@ $homeTabs = [
               <p class="fst-italic text-white-50 mb-3">&ldquo;<?= e($tm['quote']) ?>&rdquo;</p>
               <div class="fw-bold text-white"><?= e($tm['author_name']) ?></div>
               <small style="color:#FF6B6F;"><?= e($tm['role_company'] ?? '') ?></small>
-              <?php if ((int)$tm['is_demo'] === 1): ?><div class="mt-2"><span class="demo-badge">Demo</span></div><?php endif; ?>
+              <?php // Demo badge removed ?>
             </div>
           </div>
         <?php endforeach; ?>

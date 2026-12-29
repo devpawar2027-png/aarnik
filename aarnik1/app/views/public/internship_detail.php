@@ -167,14 +167,34 @@ $keyPoints = [
     ['bi-graph-up', 'Career-Oriented Growth', 'Strengthen your technical portfolio and problem-solving skills.', '#ECFDF5', '#0D9488'],
 ];
 
-$faqLeft = [
-    ['What is the ' . $title . '?', 'It is a structured, practical training program at ' . $s['site_name'] . ' focused on hands-on coding, guided assignments, and project-based learning' . ($domain !== '' ? ' in ' . $domain : '') . '.'],
-    ['Who can apply for the ' . $title . ' at ' . $s['site_name'] . '?', ($eligibility !== '' ? $eligibility : 'Students pursuing Diploma, BE, BTech, BCA, BSc IT, BBA, MBA, MCA, or MSc IT') . ' as well as beginners eager to learn practical engineering skills can apply.'],
-];
-$faqRight = [
-    ['Do I need prior coding experience to join?', 'Basic computer familiarity is enough to start. Mentors guide you through fundamentals before moving into structured project work.'],
-    ['Will I receive a completion certificate?', 'Yes. Joining letters and completion certificates are issued upon successful participation and project evaluation.'],
-];
+$dbFaqs = [];
+if (!empty($internship['faqs_json'])) {
+    $decodedFaqs = is_string($internship['faqs_json']) ? json_decode($internship['faqs_json'], true) : $internship['faqs_json'];
+    if (is_array($decodedFaqs)) {
+        foreach ($decodedFaqs as $df) {
+            if (!empty($df['question']) && !empty($df['answer'])) {
+                $dbFaqs[] = [(string) $df['question'], (string) $df['answer']];
+            }
+        }
+    }
+}
+if (empty($dbFaqs)) {
+    $dbFaqs = [
+        ['What is the ' . $title . '?', 'It is a structured, practical training program at ' . $s['site_name'] . ' focused on hands-on coding, guided assignments, and project-based learning' . ($domain !== '' ? ' in ' . $domain : '') . '.'],
+        ['Who can apply for the ' . $title . ' at ' . $s['site_name'] . '?', ($eligibility !== '' ? $eligibility : 'Students pursuing Diploma, BE, BTech, BCA, BSc IT, BBA, MBA, MCA, or MSc IT') . ' as well as beginners eager to learn practical engineering skills can apply.'],
+        ['Do I need prior coding experience to join?', 'Basic computer familiarity is enough to start. Mentors guide you through fundamentals before moving into structured project work.'],
+        ['Will I receive a completion certificate?', 'Yes. Joining letters and completion certificates are issued upon successful participation and project evaluation.'],
+    ];
+}
+$faqLeft = [];
+$faqRight = [];
+foreach ($dbFaqs as $i => $fPair) {
+    if ($i % 2 === 0) {
+        $faqLeft[] = $fPair;
+    } else {
+        $faqRight[] = $fPair;
+    }
+}
 ?>
 
 <!-- 1. Page Banner & Pill Breadcrumb -->

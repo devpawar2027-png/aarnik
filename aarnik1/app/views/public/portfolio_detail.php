@@ -5,7 +5,7 @@
 </div></section>
 <section class="section-pad"><div class="container"><div class="row g-5">
   <div class="col-lg-8">
-    <?php if ((int)$project['is_demo'] === 1): ?><div class="alert alert-warning"><i class="bi bi-info-circle me-2"></i><strong>Demonstration Project:</strong> No real client relationship is implied. Replace via Admin Panel.</div><?php endif; ?>
+    <?php // Demo alert removed ?>
     <h2 class="h4">Project Overview</h2>
     <div><?= sanitize_html($project['overview']) ?></div>
     <?php $reqs = lines_to_array($project['requirements'] ?? ''); if ($reqs): ?>

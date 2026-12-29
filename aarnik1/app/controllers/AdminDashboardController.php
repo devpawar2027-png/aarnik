@@ -27,24 +27,72 @@ final class AdminDashboardController
     public function index(): void
     {
         $this->requireAuth('dashboard.view');
-        if (!Database::isAvailable()) {
+        $dbUp = Database::isAvailable();
+        if (!$dbUp) {
             Session::flash('error', 'Database connection is unavailable. Admin write operations are disabled.');
         }
 
+        $safeCount = static function (string $sql, array $params = []) use ($dbUp): int {
+            if (!$dbUp) {
+                return 0;
+            }
+            try {
+                return (int) Database::fetchValue($sql, $params, 0);
+            } catch (\Throwable $e) {
+                error_log('[AdminDashboard Count Error] ' . $e->getMessage());
+                return 0;
+            }
+        };
+
+        $safeAll = static function (string $sql, array $params = []) use ($dbUp): array {
+            if (!$dbUp) {
+                return [];
+            }
+            try {
+                return Database::fetchAll($sql, $params);
+            } catch (\Throwable $e) {
+                error_log('[AdminDashboard Query Error] ' . $e->getMessage());
+                return [];
+            }
+        };
+
         $stats = [
-            'services' => (int) Database::fetchValue('SELECT COUNT(*) FROM services', [], 0),
-            'internships' => (int) Database::fetchValue('SELECT COUNT(*) FROM internships', [], 0),
-            'products' => (int) Database::fetchValue('SELECT COUNT(*) FROM products', [], 0),
-            'portfolio' => (int) Database::fetchValue('SELECT COUNT(*) FROM portfolio_projects', [], 0),
-            'blogs' => (int) Database::fetchValue('SELECT COUNT(*) FROM blogs', [], 0),
-            'clients' => (int) Database::fetchValue('SELECT COUNT(*) FROM clients', [], 0),
-            'team' => (int) Database::fetchValue('SELECT COUNT(*) FROM team_members', [], 0),
-            'contact_enquiries' => (int) Database::fetchValue('SELECT COUNT(*) FROM contact_enquiries', [], 0),
-            'service_enquiries' => (int) Database::fetchValue('SELECT COUNT(*) FROM service_enquiries', [], 0),
-            'internship_apps' => (int) Database::fetchValue('SELECT COUNT(*) FROM internship_applications', [], 0),
-            'job_apps' => (int) Database::fetchValue('SELECT COUNT(*) FROM job_applications', [], 0),
-            'pending_apps' => (int) Database::fetchValue('SELECT (SELECT COUNT(*) FROM internship_applications WHERE status = "new") + (SELECT COUNT(*) FROM job_applications WHERE status = "new")', [], 0),
+            'services' => $safeCount('SELECT COUNT(*) FROM services'),
+            'internships' => $safeCount('SELECT COUNT(*) FROM internships'),
+            'products' => $safeCount('SELECT COUNT(*) FROM products'),
+            'portfolio' => $safeCount('SELECT COUNT(*) FROM portfolio_projects'),
+            'blogs' => $safeCount('SELECT COUNT(*) FROM blogs'),
+            'clients' => $safeCount('SELECT COUNT(*) FROM clients'),
+            'team' => $safeCount('SELECT COUNT(*) FROM team_members'),
+            'apps' => $safeCount('SELECT COUNT(*) FROM company_apps'),
+            'testimonials' => $safeCount('SELECT COUNT(*) FROM testimonials'),
+            'photos' => $safeCount('SELECT COUNT(*) FROM company_gallery'),
+            'contact_enquiries' => $safeCount('SELECT COUNT(*) FROM contact_enquiries WHERE enquiry_type != "quote"'),
+            'free_quotes' => $safeCount('SELECT COUNT(*) FROM contact_enquiries WHERE enquiry_type = "quote"'),
+            'service_enquiries' => $safeCount('SELECT COUNT(*) FROM service_enquiries'),
+            'product_enquiries' => $safeCount('SELECT COUNT(*) FROM product_enquiries'),
+            'internship_apps' => $safeCount('SELECT COUNT(*) FROM internship_applications'),
+            'training_apps' => $safeCount('SELECT COUNT(*) FROM training_applications'),
+            'job_apps' => $safeCount('SELECT COUNT(*) FROM job_applications'),
+            'pending_apps' => $safeCount('SELECT COUNT(*) FROM internship_applications WHERE status = "new"')
+                            + $safeCount('SELECT COUNT(*) FROM job_applications WHERE status = "new"')
+                            + $safeCount('SELECT COUNT(*) FROM contact_enquiries WHERE status = "new"')
+                            + $safeCount('SELECT COUNT(*) FROM service_enquiries WHERE status = "new"')
+                            + $safeCount('SELECT COUNT(*) FROM product_enquiries WHERE status = "new"')
+                            + $safeCount('SELECT COUNT(*) FROM training_applications WHERE status = "new"'),
         ];
+        $stats['total_inquiries'] = $stats['contact_enquiries']
+            + $stats['free_quotes']
+            + $stats['service_enquiries']
+            + $stats['product_enquiries']
+            + $stats['internship_apps']
+            + $stats['training_apps'];
+        $stats['demo_inquiries'] = $safeCount('SELECT COUNT(*) FROM contact_enquiries WHERE full_name LIKE "[DEMO]%"')
+            + $safeCount('SELECT COUNT(*) FROM service_enquiries WHERE full_name LIKE "[DEMO]%"')
+            + $safeCount('SELECT COUNT(*) FROM product_enquiries WHERE full_name LIKE "[DEMO]%"')
+            + $safeCount('SELECT COUNT(*) FROM internship_applications WHERE full_name LIKE "[DEMO]%"')
+            + $safeCount('SELECT COUNT(*) FROM training_applications WHERE full_name LIKE "[DEMO]%"');
+        $stats['genuine_inquiries'] = max(0, $stats['total_inquiries'] - $stats['demo_inquiries']);
 
         $months = [];
         $contactSeries = [];
@@ -53,22 +101,35 @@ final class AdminDashboardController
         for ($i = 5; $i >= 0; $i--) {
             $ym = date('Y-m', strtotime("-{$i} months"));
             $months[] = date('M Y', strtotime($ym . '-01'));
-            $contactSeries[] = (int) Database::fetchValue('SELECT COUNT(*) FROM contact_enquiries WHERE DATE_FORMAT(created_at, "%Y-%m") = ?', [$ym], 0);
-            $internSeries[] = (int) Database::fetchValue('SELECT COUNT(*) FROM internship_applications WHERE DATE_FORMAT(created_at, "%Y-%m") = ?', [$ym], 0);
-            $jobSeries[] = (int) Database::fetchValue('SELECT COUNT(*) FROM job_applications WHERE DATE_FORMAT(created_at, "%Y-%m") = ?', [$ym], 0);
+            $contactSeries[] = $safeCount('SELECT COUNT(*) FROM contact_enquiries WHERE DATE_FORMAT(created_at, "%Y-%m") = ?', [$ym]);
+            $internSeries[] = $safeCount('SELECT COUNT(*) FROM internship_applications WHERE DATE_FORMAT(created_at, "%Y-%m") = ?', [$ym]);
+            $jobSeries[] = $safeCount('SELECT COUNT(*) FROM job_applications WHERE DATE_FORMAT(created_at, "%Y-%m") = ?', [$ym]);
         }
 
-        $statusRows = Database::fetchAll(
-            'SELECT status, COUNT(*) AS cnt FROM (
-                SELECT status FROM internship_applications
-                UNION ALL
-                SELECT status FROM job_applications
-             ) t GROUP BY status'
-        );
+        // Merge status counts in PHP to avoid MariaDB/MySQL ENUM UNION collation errors
+        $statusMap = [];
+        foreach ($safeAll('SELECT status, COUNT(*) AS cnt FROM internship_applications GROUP BY status') as $r) {
+            $k = (string) ($r['status'] ?? 'unknown');
+            $statusMap[$k] = ($statusMap[$k] ?? 0) + (int) ($r['cnt'] ?? 0);
+        }
+        foreach ($safeAll('SELECT status, COUNT(*) AS cnt FROM job_applications GROUP BY status') as $r) {
+            $k = (string) ($r['status'] ?? 'unknown');
+            $statusMap[$k] = ($statusMap[$k] ?? 0) + (int) ($r['cnt'] ?? 0);
+        }
+        $statusRows = [];
+        foreach ($statusMap as $st => $cnt) {
+            $statusRows[] = ['status' => $st, 'cnt' => $cnt];
+        }
 
-        $recentEnquiries = Database::fetchAll('SELECT id, full_name, email, enquiry_type, status, created_at FROM contact_enquiries ORDER BY id DESC LIMIT 5');
-        $recentInterns = Database::fetchAll('SELECT id, full_name, program_name, domain, status, created_at FROM internship_applications ORDER BY id DESC LIMIT 5');
-        $recentLogs = Database::fetchAll('SELECT admin_name, action, module, description, created_at FROM activity_logs ORDER BY id DESC LIMIT 8');
+        $recentEnquiries = $safeAll('SELECT id, full_name, email, phone, enquiry_type, status, created_at FROM contact_enquiries ORDER BY id DESC LIMIT 5');
+        $recentInterns = $safeAll('SELECT id, full_name, phone, email, program_name, domain, status, created_at FROM internship_applications ORDER BY id DESC LIMIT 5');
+        $recentServices = $safeAll('SELECT id, full_name, phone, email, service_name, status, created_at FROM service_enquiries ORDER BY id DESC LIMIT 5');
+        $recentCareers = $safeAll('SELECT id, full_name, phone, email, position_title, status, created_at FROM job_applications ORDER BY id DESC LIMIT 5');
+        $recentQuotes = $safeAll('SELECT id, company, subject, phone, email, status, created_at FROM contact_enquiries WHERE enquiry_type = "quote" ORDER BY id DESC LIMIT 5');
+        $recentBlogs = $safeAll('SELECT id, title, published_at, status, created_at FROM blogs ORDER BY id DESC LIMIT 5');
+        $recentLogs = $safeAll('SELECT admin_name, action, module, description, created_at FROM activity_logs ORDER BY id DESC LIMIT 8');
+        $lastLoginRows = $safeAll('SELECT full_name, last_login_at, last_login_ip FROM admin_users WHERE last_login_at IS NOT NULL ORDER BY last_login_at DESC LIMIT 1');
+        $lastLogin = $lastLoginRows[0] ?? null;
 
         View::render('admin/dashboard', [
             'pageTitle' => 'Dashboard | Aarnik Admin',
@@ -82,20 +143,143 @@ final class AdminDashboardController
             'statusRows' => $statusRows,
             'recentEnquiries' => $recentEnquiries,
             'recentInterns' => $recentInterns,
+            'recentServices' => $recentServices,
+            'recentCareers' => $recentCareers,
+            'recentQuotes' => $recentQuotes,
+            'recentBlogs' => $recentBlogs,
             'recentLogs' => $recentLogs,
+            'lastLogin' => $lastLogin,
         ], 'layouts/admin');
+    }
+
+    private function sanitizeMediaPath(string $raw): string
+    {
+        $clean = str_replace(['\\', "\0"], ['/', ''], trim($raw));
+        $parts = array_filter(explode('/', $clean), fn($p) => $p !== '' && $p !== '.' && $p !== '..');
+        return implode('/', array_map(fn($p) => preg_replace('/[^a-zA-Z0-9._-]/', '', $p), $parts));
+    }
+
+    private function resolveUploadsDir(string $relPath): array
+    {
+        $root = PUBLIC_PATH . '/uploads';
+        if (!is_dir($root)) {
+            @mkdir($root, 0755, true);
+        }
+        $realRoot = realpath($root) ?: $root;
+        $safeRel = $this->sanitizeMediaPath($relPath);
+        $target = $safeRel === '' ? $realRoot : $realRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $safeRel);
+        $realTarget = realpath($target);
+        if ($realTarget === false || !is_dir($realTarget) || !str_starts_with($realTarget, $realRoot)) {
+            return ['root' => $realRoot, 'dir' => $realRoot, 'rel' => ''];
+        }
+        return ['root' => $realRoot, 'dir' => $realTarget, 'rel' => $safeRel];
     }
 
     public function media(): void
     {
         $this->requireAuth('media.manage');
-        $files = Database::fetchAll('SELECT * FROM media_files ORDER BY id DESC LIMIT 100');
+        $ctx = $this->resolveUploadsDir((string) ($_GET['path'] ?? ''));
+        $search = mb_strtolower(trim((string) ($_GET['q'] ?? '')));
+        $sort = (string) ($_GET['sort'] ?? 'name_asc');
+        $filter = (string) ($_GET['filter'] ?? 'all');
+
+        $folders = [];
+        $files = [];
+        $entries = @scandir($ctx['dir']) ?: [];
+        foreach ($entries as $name) {
+            if ($name === '.' || $name === '..' || $name === '.htaccess' || $name === 'index.php' || $name === 'index.html') {
+                continue;
+            }
+            $full = $ctx['dir'] . DIRECTORY_SEPARATOR . $name;
+            $itemRel = $ctx['rel'] === '' ? $name : $ctx['rel'] . '/' . $name;
+            if ($search !== '' && !str_contains(mb_strtolower($name), $search)) {
+                continue;
+            }
+            $mtime = (int) (@filemtime($full) ?: time());
+            if (is_dir($full)) {
+                if ($filter === 'images') {
+                    continue;
+                }
+                $folders[] = [
+                    'name' => $name,
+                    'rel' => $itemRel,
+                    'mtime' => $mtime,
+                    'size' => 0,
+                    'type' => 'folder',
+                ];
+            } elseif (is_file($full)) {
+                if ($filter === 'folders') {
+                    continue;
+                }
+                $ext = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+                $isImg = in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'ico'], true);
+                if ($filter === 'images' && !$isImg) {
+                    continue;
+                }
+                $files[] = [
+                    'name' => $name,
+                    'rel' => $itemRel,
+                    'mtime' => $mtime,
+                    'size' => (int) (@filesize($full) ?: 0),
+                    'ext' => $ext,
+                    'is_image' => $isImg,
+                    'url' => upload_url('uploads/' . $itemRel),
+                    'type' => 'file',
+                ];
+            }
+        }
+
+        $sorter = static function (array &$arr, string $mode): void {
+            usort($arr, static function (array $a, array $b) use ($mode): int {
+                return match ($mode) {
+                    'name_desc' => strcasecmp($b['name'], $a['name']),
+                    'newest' => $b['mtime'] <=> $a['mtime'],
+                    'oldest' => $a['mtime'] <=> $b['mtime'],
+                    'size_desc' => $b['size'] <=> $a['size'],
+                    default => strcasecmp($a['name'], $b['name']),
+                };
+            });
+        };
+        $sorter($folders, $sort);
+        $sorter($files, $sort);
+
         View::render('admin/media', [
-            'pageTitle' => 'Media Manager | Aarnik Admin',
-            'heading' => 'Media Manager',
+            'pageTitle' => 'Uploads Directory | Aarnik Admin',
+            'heading' => 'Uploads Directory',
             'activeNav' => 'media',
+            'currentPath' => $ctx['rel'],
+            'folders' => $folders,
             'files' => $files,
+            'search' => (string) ($_GET['q'] ?? ''),
+            'sort' => $sort,
+            'filter' => $filter,
         ], 'layouts/admin');
+    }
+
+    public function mediaCreateFolder(): void
+    {
+        $this->requireAuth('media.manage');
+        if (!Csrf::verify()) {
+            Session::flash('error', 'Invalid CSRF token.');
+            redirect('admin/media');
+        }
+        $ctx = $this->resolveUploadsDir((string) ($_POST['path'] ?? ''));
+        $name = preg_replace('/[^a-zA-Z0-9_-]/', '-', trim((string) ($_POST['folder_name'] ?? '')));
+        $name = trim((string) $name, '-');
+        if ($name === '') {
+            Session::flash('error', 'Please enter a valid folder name.');
+        } else {
+            $newDir = $ctx['dir'] . DIRECTORY_SEPARATOR . $name;
+            if (is_dir($newDir)) {
+                Session::flash('error', "Folder '{$name}' already exists.");
+            } elseif (@mkdir($newDir, 0755, true)) {
+                Auth::log('create_folder', 'media', null, 'Created folder ' . ($ctx['rel'] !== '' ? $ctx['rel'] . '/' : '') . $name);
+                Session::flash('success', "Folder '{$name}' created successfully.");
+            } else {
+                Session::flash('error', 'Unable to create folder. Check directory permissions.');
+            }
+        }
+        redirect('admin/media' . ($ctx['rel'] !== '' ? '?path=' . rawurlencode($ctx['rel']) : ''));
     }
 
     public function mediaUpload(): void
@@ -105,7 +289,8 @@ final class AdminDashboardController
             Session::flash('error', 'Invalid CSRF token.');
             redirect('admin/media');
         }
-        $folder = (string) ($_POST['folder'] ?? 'general');
+        $ctx = $this->resolveUploadsDir((string) ($_POST['path'] ?? $_POST['folder'] ?? ''));
+        $folder = $ctx['rel'] !== '' ? $ctx['rel'] : 'general';
         $res = Uploader::uploadImage($_FILES['file'] ?? [], $folder);
         if (!$res['ok']) {
             Session::flash('error', $res['message']);
@@ -113,7 +298,41 @@ final class AdminDashboardController
             Auth::log('upload', 'media', null, 'Uploaded ' . $res['stored_name']);
             Session::flash('success', 'Image uploaded successfully.');
         }
-        redirect('admin/media');
+        redirect('admin/media' . ($ctx['rel'] !== '' ? '?path=' . rawurlencode($ctx['rel']) : ''));
+    }
+
+    public function mediaDeleteItem(): void
+    {
+        $this->requireAuth('media.manage');
+        if (!Csrf::verify()) {
+            Session::flash('error', 'Invalid CSRF token.');
+            redirect('admin/media');
+        }
+        $parent = $this->sanitizeMediaPath((string) ($_POST['current_path'] ?? ''));
+        $itemRel = $this->sanitizeMediaPath((string) ($_POST['item_path'] ?? ''));
+        $root = realpath(PUBLIC_PATH . '/uploads');
+        if ($root && $itemRel !== '') {
+            $full = realpath($root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $itemRel));
+            if ($full && str_starts_with($full, $root . DIRECTORY_SEPARATOR)) {
+                if (is_file($full)) {
+                    @unlink($full);
+                    Database::delete('media_files', 'file_path = ?', ['uploads/' . $itemRel]);
+                    Auth::log('delete', 'media', null, 'Deleted file ' . $itemRel);
+                    Session::flash('success', 'File deleted successfully.');
+                } elseif (is_dir($full)) {
+                    $children = array_diff(@scandir($full) ?: [], ['.', '..']);
+                    if (!empty($children)) {
+                        Session::flash('error', 'Folder is not empty. Delete files inside it first.');
+                    } elseif (@rmdir($full)) {
+                        Auth::log('delete_folder', 'media', null, 'Deleted folder ' . $itemRel);
+                        Session::flash('success', 'Folder deleted successfully.');
+                    } else {
+                        Session::flash('error', 'Could not delete folder.');
+                    }
+                }
+            }
+        }
+        redirect('admin/media' . ($parent !== '' ? '?path=' . rawurlencode($parent) : ''));
     }
 
     public function mediaDelete(int $id): void
